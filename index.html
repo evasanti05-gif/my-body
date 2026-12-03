@@ -1,0 +1,2492 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MY BODY ADVENTURE: Let's Learn English! Game pembelajaran Bahasa Inggris interaktif bertema anggota tubuh untuk anak SD kelas 1-3." />
+  <title>MY BODY ADVENTURE: Let's Learn English!</title>
+
+  <!-- Tailwind CSS via CDN (Siap pakai langsung di GitHub Pages tanpa instalasi) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts ramah anak: Fredoka & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --font-display: 'Fredoka', cursive, sans-serif;
+      --font-body: 'Nunito', sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background: linear-gradient(180deg, #7dd3fc 0%, #bae6fd 45%, #fef9c3 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      user-select: none;
+    }
+
+    h1, h2, h3, h4, .font-display {
+      font-family: var(--font-display);
+    }
+
+    /* Tombol 3D ceria dan besar untuk anak */
+    .btn-3d {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, filter 0.12s ease;
+      position: relative;
+      cursor: pointer;
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px) scale(0.98);
+    }
+    .btn-3d:hover:not(:disabled) {
+      filter: brightness(1.04);
+      transform: translateY(-2px);
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      box-shadow: 0 6px 0 #15803d, 0 10px 20px rgba(21, 128, 61, 0.25);
+      border: 3px solid #ffffff;
+    }
+    .btn-green:active:not(:disabled) { box-shadow: 0 2px 0 #15803d; }
+
+    .btn-orange {
+      background: linear-gradient(180deg, #fb923c 0%, #f97316 100%);
+      box-shadow: 0 6px 0 #c2410c, 0 10px 20px rgba(194, 65, 12, 0.25);
+      border: 3px solid #ffffff;
+    }
+    .btn-orange:active:not(:disabled) { box-shadow: 0 2px 0 #c2410c; }
+
+    .btn-blue {
+      background: linear-gradient(180deg, #60a5fa 0%, #3b82f6 100%);
+      box-shadow: 0 6px 0 #1d4ed8, 0 10px 20px rgba(29, 78, 216, 0.25);
+      border: 3px solid #ffffff;
+    }
+    .btn-blue:active:not(:disabled) { box-shadow: 0 2px 0 #1d4ed8; }
+
+    .btn-purple {
+      background: linear-gradient(180deg, #c084fc 0%, #a855f7 100%);
+      box-shadow: 0 6px 0 #7e22ce, 0 10px 20px rgba(126, 34, 206, 0.25);
+      border: 3px solid #ffffff;
+    }
+    .btn-purple:active:not(:disabled) { box-shadow: 0 2px 0 #7e22ce; }
+
+    .btn-pink {
+      background: linear-gradient(180deg, #f472b6 0%, #ec4899 100%);
+      box-shadow: 0 6px 0 #be185d, 0 10px 20px rgba(190, 24, 93, 0.25);
+      border: 3px solid #ffffff;
+    }
+    .btn-pink:active:not(:disabled) { box-shadow: 0 2px 0 #be185d; }
+
+    .btn-yellow {
+      background: linear-gradient(180deg, #fde047 0%, #facc15 100%);
+      box-shadow: 0 6px 0 #ca8a04, 0 10px 20px rgba(202, 138, 4, 0.25);
+      border: 3px solid #ffffff;
+    }
+    .btn-yellow:active:not(:disabled) { box-shadow: 0 2px 0 #ca8a04; }
+
+    .btn-white {
+      background: #ffffff;
+      box-shadow: 0 5px 0 #cbd5e1, 0 8px 16px rgba(15, 23, 42, 0.08);
+      border: 3px solid #e2e8f0;
+    }
+    .btn-white:active:not(:disabled) { box-shadow: 0 2px 0 #cbd5e1; }
+
+    /* Kartu bergaya kartun lembut */
+    .cartoon-card {
+      background: rgba(255, 255, 255, 0.94);
+      border: 4px solid #ffffff;
+      box-shadow: 0 12px 28px rgba(14, 116, 144, 0.15), 0 4px 0 rgba(148, 163, 184, 0.35);
+      border-radius: 1.75rem;
+    }
+
+    /* Animasi sederhana yang ceria */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    @keyframes bounceIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      65% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes wiggle {
+      0%, 100% { transform: rotate(0deg); }
+      20% { transform: rotate(-6deg); }
+      40% { transform: rotate(6deg); }
+      60% { transform: rotate(-4deg); }
+      80% { transform: rotate(4deg); }
+    }
+    @keyframes popSuccess {
+      0% { transform: scale(1); }
+      40% { transform: scale(1.14); }
+      100% { transform: scale(1); }
+    }
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55); }
+      70% { box-shadow: 0 0 0 18px rgba(59, 130, 246, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+    }
+    @keyframes starSpinPop {
+      0% { transform: scale(0) rotate(-90deg); opacity: 0; }
+      70% { transform: scale(1.25) rotate(12deg); opacity: 1; }
+      100% { transform: scale(1) rotate(0deg); opacity: 1; }
+    }
+
+    .animate-float { animation: floatSlow 3.4s ease-in-out infinite; }
+    .animate-float-delay { animation: floatSlow 3.8s ease-in-out 0.9s infinite; }
+    .animate-bounce-in { animation: bounceIn 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-wiggle { animation: wiggle 0.45s ease-in-out; }
+    .animate-pop { animation: popSuccess 0.4s ease; }
+    .animate-pulse-ring { animation: pulseRing 1.8s infinite; }
+    .animate-star-pop { animation: starSpinPop 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+    /* Awan latar dekoratif */
+    .cloud-bg {
+      position: fixed;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.65;
+    }
+
+    /* Efek Drag & Drop dan pilihan untuk Game 2 */
+    .drop-active {
+      border-color: #f59e0b !important;
+      background-color: #fef3c7 !important;
+      transform: scale(1.04);
+    }
+    .match-selected {
+      border-color: #3b82f6 !important;
+      background-color: #dbeafe !important;
+      box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.35);
+      transform: scale(1.03);
+    }
+    .match-done {
+      border-color: #22c55e !important;
+      background-color: #dcfce7 !important;
+      opacity: 0.85;
+      pointer-events: none;
+    }
+
+    /* Animasi gerakan karakter untuk Game 5: Simon Says */
+    #simon-svg .arm-left,
+    #simon-svg .arm-right,
+    #simon-svg .head-group,
+    #simon-svg .leg-left,
+    #simon-svg .leg-right,
+    #simon-svg .torso-group {
+      transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    #simon-svg .arm-left { transform-origin: 76px 142px; }
+    #simon-svg .arm-right { transform-origin: 144px 142px; }
+    #simon-svg .head-group { transform-origin: 110px 108px; }
+    #simon-svg .leg-left { transform-origin: 94px 212px; }
+    #simon-svg .leg-right { transform-origin: 126px 212px; }
+
+    /* Pose gerakan karakter Simon Says */
+    .pose-head .arm-left { transform: rotate(138deg) translate(6px, -6px); }
+    .pose-head .arm-right { transform: rotate(-138deg) translate(-6px, -6px); }
+    .pose-head .head-group { transform: translateY(-3px) scale(1.04); }
+
+    .pose-hair .arm-left { transform: rotate(148deg) translate(10px, -10px); }
+    .pose-hair .arm-right { transform: rotate(-148deg) translate(-10px, -10px); }
+
+    .pose-ears .arm-left { transform: rotate(118deg) translate(4px, 4px); }
+    .pose-ears .arm-right { transform: rotate(-118deg) translate(-4px, 4px); }
+    .pose-ears .head-group { transform: rotate(-3deg); }
+
+    .pose-eyes .arm-left { transform: rotate(112deg) translate(12px, 6px); }
+    .pose-eyes .arm-right { transform: rotate(-112deg) translate(-12px, 6px); }
+
+    .pose-nose .arm-right { transform: rotate(-112deg) translate(-18px, 12px); }
+    .pose-nose .arm-left { transform: rotate(22deg); }
+
+    .pose-mouth .arm-right { transform: rotate(-96deg) translate(-18px, 18px); }
+    .pose-mouth .arm-left { transform: rotate(20deg); }
+
+    .pose-shoulder .arm-left { transform: rotate(88deg) translate(12px, 12px); }
+    .pose-shoulder .arm-right { transform: rotate(-88deg) translate(-12px, 12px); }
+
+    .pose-stomach .arm-left { transform: rotate(-42deg) translate(10px, 6px); }
+    .pose-stomach .arm-right { transform: rotate(42deg) translate(-10px, 6px); }
+
+    .pose-hand .arm-left { transform: rotate(95deg); }
+    .pose-hand .arm-right { transform: rotate(-95deg); }
+
+    .pose-knee .arm-left { transform: rotate(-16deg) translate(6px, 24px); }
+    .pose-knee .arm-right { transform: rotate(16deg) translate(-6px, 24px); }
+    .pose-knee .leg-left { transform: rotate(6deg); }
+    .pose-knee .leg-right { transform: rotate(-6deg); }
+
+    .pose-feet .arm-left { transform: rotate(-10deg) translate(8px, 34px); }
+    .pose-feet .arm-right { transform: rotate(10deg) translate(-8px, 34px); }
+    .pose-feet .leg-left { transform: translateY(-8px) rotate(10deg); }
+    .pose-feet .leg-right { transform: translateY(-4px) rotate(-10deg); }
+
+    /* Area klik interaktif pada tubuh karakter */
+    .hotspot-zone {
+      cursor: pointer;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .hotspot-zone:hover {
+      filter: drop-shadow(0 0 8px rgba(250, 204, 21, 0.95));
+    }
+
+    /* Kanvas Konfeti */
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Scrollbar rapi */
+    ::-webkit-scrollbar { width: 10px; height: 10px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.4); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: #38bdf8; border-radius: 10px; border: 2px solid #fff; }
+  </style>
+</head>
+<body class="text-slate-800 antialiased selection:bg-yellow-300">
+
+  <!-- Dekorasi Awan Melayang -->
+  <div class="cloud-bg top-8 left-4 w-36 md:w-52 animate-float">
+    <svg viewBox="0 0 200 100" fill="white"><circle cx="60" cy="60" r="32"/><circle cx="105" cy="48" r="40"/><circle cx="148" cy="62" r="28"/><rect x="52" y="55" width="98" height="36" rx="18"/></svg>
+  </div>
+  <div class="cloud-bg top-24 right-6 w-28 md:w-44 animate-float-delay">
+    <svg viewBox="0 0 200 100" fill="white"><circle cx="60" cy="60" r="30"/><circle cx="102" cy="48" r="38"/><circle cx="145" cy="62" r="26"/><rect x="52" y="55" width="94" height="34" rx="17"/></svg>
+  </div>
+
+  <!-- Overlay Konfeti Perayaan -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Navigasi HUD Atas (Otomatis tersembunyi di halaman pembuka) -->
+  <header id="top-hud" class="hidden sticky top-0 z-40 px-3 sm:px-6 pt-3 pb-1">
+    <div class="max-w-5xl mx-auto bg-white/95 backdrop-blur-md border-4 border-white shadow-lg rounded-3xl px-3 sm:px-5 py-2 flex flex-wrap items-center justify-between gap-2">
+      <!-- Kiri: Tombol Menu & Profil Karakter -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="btn-home-hud" onclick="navigateTo('menu')" class="btn-3d btn-blue text-white font-display font-bold px-3 sm:px-4 py-2 rounded-2xl text-sm sm:text-base flex items-center gap-1.5" title="Kembali ke Menu Utama">
+          <span>🏠</span>
+          <span class="hidden sm:inline">Menu Utama</span>
+        </button>
+        <div class="flex items-center gap-2">
+          <div id="hud-avatar" class="w-10 h-10 rounded-full bg-sky-100 border-2 border-sky-400 overflow-hidden flex items-center justify-center shrink-0"></div>
+          <div class="leading-tight hidden md:block">
+            <div class="font-display font-bold text-sky-600 text-base">MY BODY ADVENTURE</div>
+            <div id="hud-level-badge" class="text-xs font-extrabold text-amber-600">Level: Mudah</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kanan: Skor, Bintang, Kontrol Suara -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl px-3 py-1.5 flex items-center gap-1.5 font-display font-bold text-amber-800 text-sm sm:text-base" title="Total Poin">
+          <span>🏆</span>
+          <span id="hud-score">0</span>
+        </div>
+        <div class="bg-yellow-100 border-2 border-yellow-400 rounded-2xl px-3 py-1.5 flex items-center gap-1.5 font-display font-bold text-yellow-800 text-sm sm:text-base" title="Total Bintang">
+          <span>⭐</span>
+          <span id="hud-stars">0</span>
+        </div>
+        <button id="btn-toggle-music" onclick="AudioManager.toggleMusic()" class="btn-3d btn-white w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-lg sm:text-xl" title="Musik Latar">
+          🎵
+        </button>
+        <button id="btn-toggle-sfx" onclick="AudioManager.toggleSfx()" class="btn-3d btn-white w-10 h-10 sm:w-11 sm:h-11 rounded-2xl flex items-center justify-center text-lg sm:text-xl" title="Efek Suara">
+          🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kontainer Utama Aplikasi -->
+  <main id="app-container" class="relative z-10 max-w-5xl mx-auto px-3 sm:px-6 py-4 sm:py-6 pb-12">
+    <!-- Halaman dinamis ditampilkan di sini -->
+  </main>
+
+  <!-- Notifikasi Toast Umpan Balik -->
+  <div id="feedback-toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 translate-y-4">
+    <div id="feedback-toast-inner" class="px-6 py-3 rounded-full font-display font-bold text-lg sm:text-2xl shadow-2xl border-4 border-white flex items-center gap-2 whitespace-nowrap">
+    </div>
+  </div>
+
+  <!-- Modal Panduan Cara Bermain (HOW TO PLAY) -->
+  <div id="modal-howto" class="hidden fixed inset-0 z-50 bg-slate-900/55 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="cartoon-card max-w-xl w-full p-6 sm:p-8 animate-bounce-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-display text-2xl sm:text-3xl font-bold text-sky-600 flex items-center gap-2">
+          <span>📖</span> Cara Bermain
+        </h2>
+        <button onclick="closeModal('modal-howto')" class="btn-3d btn-pink text-white w-10 h-10 rounded-full font-bold text-xl flex items-center justify-center">✕</button>
+      </div>
+      <div class="space-y-3 text-slate-700 font-bold text-sm sm:text-base">
+        <div class="bg-sky-50 border-2 border-sky-200 rounded-2xl p-3 flex items-start gap-3">
+          <span class="text-2xl">👦👧</span>
+          <p><strong class="text-sky-700">1. Pilih Karakter & Level:</strong> Pilih teman belajarmu (Budi atau Siti) dan pilih level <em>Mudah</em>, <em>Sedang</em>, atau <em>Sulit</em>.</p>
+        </div>
+        <div class="bg-emerald-50 border-2 border-emerald-200 rounded-2xl p-3 flex items-start gap-3">
+          <span class="text-2xl">📚</span>
+          <p><strong class="text-emerald-700">2. Let's Learn! (Belajar Dulu):</strong> Kenali 17 kosakata anggota tubuh dalam Bahasa Inggris. Klik tombol 🔊 untuk mendengar cara membacanya!</p>
+        </div>
+        <div class="bg-amber-50 border-2 border-amber-200 rounded-2xl p-3 flex items-start gap-3">
+          <span class="text-2xl">🎮</span>
+          <p><strong class="text-amber-700">3. Mainkan 5 Game Seru:</strong> Tebak gambar, cocokkan kata, dengarkan suara, lengkapi huruf yang hilang, dan ikuti gerakan <em>Simon Says!</em></p>
+        </div>
+        <div class="bg-purple-50 border-2 border-purple-200 rounded-2xl p-3 flex items-start gap-3">
+          <span class="text-2xl">🏆</span>
+          <p><strong class="text-purple-700">4. Ikuti Kuis & Raih Bintang:</strong> Selesaikan 10 soal di <em>Let's Take a Quiz!</em> untuk mendapatkan nilai, piala, dan bintang penghargaan!</p>
+        </div>
+      </div>
+      <div class="mt-6 text-center">
+        <button onclick="closeModal('modal-howto')" class="btn-3d btn-green text-white font-display font-bold text-xl px-8 py-3 rounded-2xl">
+          Siap Bermain! 🚀
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. DATA KOSAKATA ANGGOTA TUBUH (17 KOSAKATA LENGKAP)
+       ========================================================================= */
+    const VOCABULARY = [
+      { id: 'head',     en: 'Head',     idn: 'Kepala',              phonetic: 'hed',      spell: 'HEAD',     tier: 1, simon: 'Touch your head!',      pose: 'pose-head' },
+      { id: 'hair',     en: 'Hair',     idn: 'Rambut',              phonetic: 'her',      spell: 'HAIR',     tier: 1, simon: 'Touch your hair!',      pose: 'pose-hair' },
+      { id: 'eyes',     en: 'Eyes',     idn: 'Mata',                phonetic: 'aiz',      spell: 'EYE',      tier: 1, simon: 'Touch your eyes!',      pose: 'pose-eyes' },
+      { id: 'ears',     en: 'Ears',     idn: 'Telinga',             phonetic: 'irz',      spell: 'EARS',     tier: 1, simon: 'Touch your ears!',      pose: 'pose-ears' },
+      { id: 'nose',     en: 'Nose',     idn: 'Hidung',              phonetic: 'nouz',     spell: 'NOSE',     tier: 1, simon: 'Touch your nose!',      pose: 'pose-nose' },
+      { id: 'mouth',    en: 'Mouth',    idn: 'Mulut',               phonetic: 'mauth',    spell: 'MOUTH',    tier: 1, simon: 'Touch your mouth!',     pose: 'pose-mouth' },
+      { id: 'teeth',    en: 'Teeth',    idn: 'Gigi',                phonetic: 'tiith',    spell: 'TEETH',    tier: 2, simon: null,                    pose: 'pose-mouth' },
+      { id: 'neck',     en: 'Neck',     idn: 'Leher',               phonetic: 'nek',      spell: 'NECK',     tier: 2, simon: null,                    pose: 'pose-shoulder' },
+      { id: 'shoulder', en: 'Shoulder', idn: 'Bahu',                phonetic: 'shoul-der',spell: 'SHOULDER', tier: 2, simon: 'Touch your shoulders!', pose: 'pose-shoulder' },
+      { id: 'hand',     en: 'Hand',     idn: 'Tangan',              phonetic: 'hænd',     spell: 'HAND',     tier: 1, simon: 'Wave your hands!',      pose: 'pose-hand' },
+      { id: 'fingers',  en: 'Fingers',  idn: 'Jari tangan',         phonetic: 'fing-gerz',spell: 'FINGERS',  tier: 2, simon: null,                    pose: 'pose-hand' },
+      { id: 'arm',      en: 'Arm',      idn: 'Lengan',              phonetic: 'aarm',     spell: 'ARM',      tier: 2, simon: null,                    pose: 'pose-hand' },
+      { id: 'stomach',  en: 'Stomach',  idn: 'Perut',               phonetic: 'sta-mak',  spell: 'STOMACH',  tier: 2, simon: 'Touch your stomach!',   pose: 'pose-stomach' },
+      { id: 'leg',      en: 'Leg',      idn: 'Kaki',                phonetic: 'leg',      spell: 'LEG',      tier: 1, simon: null,                    pose: 'pose-knee' },
+      { id: 'knee',     en: 'Knee',     idn: 'Lutut',               phonetic: 'nii',      spell: 'KNEE',     tier: 2, simon: 'Touch your knees!',     pose: 'pose-knee' },
+      { id: 'foot',     en: 'Foot',     idn: 'Telapak kaki',        phonetic: 'fut',      spell: 'FOOT',     tier: 2, simon: null,                    pose: 'pose-feet' },
+      { id: 'feet',     en: 'Feet',     idn: 'Kedua telapak kaki',  phonetic: 'fiit',     spell: 'FEET',     tier: 2, simon: 'Touch your feet!',      pose: 'pose-feet' }
+    ];
+
+    const DIFFICULTY_CONFIG = {
+      easy:   { label: 'Mudah',  color: 'text-emerald-600', rounds: 5,  matchPairs: 4, missingLetters: 1, listenChoices: 4, hintIdn: true },
+      medium: { label: 'Sedang', color: 'text-amber-600',   rounds: 7,  matchPairs: 5, missingLetters: 1, listenChoices: 4, hintIdn: false },
+      hard:   { label: 'Sulit',  color: 'text-rose-600',    rounds: 10, matchPairs: 6, missingLetters: 2, listenChoices: 6, hintIdn: false }
+    };
+
+    /* =========================================================================
+       2. AUDIO MANAGER (MUSIK LATAR WEB AUDIO + EFEK SUARA + SPEECH BAHASA INGGRIS)
+       ========================================================================= */
+    const AudioManager = {
+      ctx: null,
+      musicOn: true,
+      sfxOn: true,
+      bgmTimer: null,
+      noteIndex: 0,
+      initialized: false,
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AudioCtx = window.AudioContext || window.webkitAudioContext;
+            if (AudioCtx) this.ctx = new AudioCtx();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') {
+            this.ctx.resume();
+          }
+          if (!this.initialized) {
+            this.initialized = true;
+            if (this.musicOn) this.startMusic();
+          }
+        } catch (e) {
+          console.warn('Audio init skipped:', e);
+        }
+      },
+
+      // Melodi marimba anak-anak yang ceria
+      melody: [
+        523.25, 659.25, 783.99, 659.25, 880.00, 783.99, 659.25, 587.33,
+        523.25, 587.33, 659.25, 783.99, 659.25, 0,      587.33, 0,
+        523.25, 659.25, 783.99, 1046.5, 880.00, 783.99, 659.25, 523.25,
+        587.33, 659.25, 587.33, 493.88, 523.25, 0,      0,      0
+      ],
+
+      startMusic() {
+        if (this.bgmTimer) clearInterval(this.bgmTimer);
+        if (!this.musicOn) return;
+        this.bgmTimer = setInterval(() => {
+          if (!this.musicOn || !this.ctx || this.ctx.state !== 'running') return;
+          const freq = this.melody[this.noteIndex % this.melody.length];
+          this.noteIndex++;
+          if (freq > 0) {
+            this.playTone(freq, 'triangle', 0.22, 0.045);
+            if ((this.noteIndex - 1) % 4 === 0) {
+              this.playTone(freq / 2, 'sine', 0.3, 0.03);
+            }
+          }
+        }, 310);
+      },
+
+      stopMusic() {
+        if (this.bgmTimer) {
+          clearInterval(this.bgmTimer);
+          this.bgmTimer = null;
+        }
+      },
+
+      toggleMusic() {
+        this.init();
+        this.musicOn = !this.musicOn;
+        if (this.musicOn) this.startMusic();
+        else this.stopMusic();
+        updateAudioButtons();
+      },
+
+      toggleSfx() {
+        this.init();
+        this.sfxOn = !this.sfxOn;
+        if (this.sfxOn) this.playClick();
+        updateAudioButtons();
+      },
+
+      playTone(freq, type = 'sine', duration = 0.15, volume = 0.12, delay = 0) {
+        if (!this.ctx) return;
+        try {
+          const now = this.ctx.currentTime + delay;
+          const osc = this.ctx.createOscillator();
+          const gain = this.ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          gain.gain.setValueAtTime(0.001, now);
+          gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+          osc.connect(gain);
+          gain.connect(this.ctx.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      },
+
+      playClick() {
+        this.init();
+        if (!this.sfxOn) return;
+        this.playTone(620, 'sine', 0.08, 0.12);
+      },
+
+      playPop() {
+        this.init();
+        if (!this.sfxOn) return;
+        this.playTone(500, 'triangle', 0.08, 0.15);
+        this.playTone(760, 'triangle', 0.1, 0.14, 0.05);
+      },
+
+      playCorrect() {
+        this.init();
+        if (!this.sfxOn) return;
+        this.playTone(523.25, 'triangle', 0.12, 0.16, 0);
+        this.playTone(659.25, 'triangle', 0.12, 0.16, 0.09);
+        this.playTone(783.99, 'triangle', 0.16, 0.18, 0.18);
+        this.playTone(1046.5, 'sine',     0.28, 0.18, 0.27);
+      },
+
+      playWrong() {
+        this.init();
+        if (!this.sfxOn) return;
+        this.playTone(300, 'sawtooth', 0.15, 0.09, 0);
+        this.playTone(230, 'sawtooth', 0.25, 0.09, 0.13);
+      },
+
+      playFanfare() {
+        this.init();
+        if (!this.sfxOn) return;
+        const notes = [523.25, 659.25, 783.99, 1046.5, 783.99, 1046.5];
+        const times = [0, 0.12, 0.24, 0.36, 0.52, 0.64];
+        notes.forEach((n, i) => {
+          this.playTone(n, 'triangle', i === notes.length - 1 ? 0.45 : 0.14, 0.18, times[i]);
+        });
+      },
+
+      // Pelafalan Bahasa Inggris menggunakan Web Speech API bawaan browser
+      speak(text, rate = 0.85) {
+        this.init();
+        try {
+          if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel();
+            const utter = new SpeechSynthesisUtterance(text);
+            utter.lang = 'en-US';
+            utter.rate = rate;
+            utter.pitch = 1.08;
+            const voices = window.speechSynthesis.getVoices();
+            const preferred = voices.find(v => v.lang.startsWith('en-US') && /Google|Samantha|Zira|Natural/i.test(v.name))
+                           || voices.find(v => v.lang.startsWith('en-US'))
+                           || voices.find(v => v.lang.startsWith('en'));
+            if (preferred) utter.voice = preferred;
+            window.speechSynthesis.speak(utter);
+          }
+        } catch (e) {
+          console.warn('Speech synthesis unavailable:', e);
+        }
+      }
+    };
+
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.onvoiceschanged = () => window.speechSynthesis.getVoices();
+    }
+
+    function updateAudioButtons() {
+      const mBtn = document.getElementById('btn-toggle-music');
+      const sBtn = document.getElementById('btn-toggle-sfx');
+      const splashMusicBtn = document.getElementById('splash-music-btn');
+      if (mBtn) {
+        mBtn.textContent = AudioManager.musicOn ? '🎵' : '🔇';
+        mBtn.classList.toggle('opacity-60', !AudioManager.musicOn);
+      }
+      if (sBtn) {
+        sBtn.textContent = AudioManager.sfxOn ? '🔊' : '🔈';
+        sBtn.classList.toggle('opacity-60', !AudioManager.sfxOn);
+      }
+      if (splashMusicBtn) {
+        splashMusicBtn.textContent = AudioManager.musicOn ? '🎵 Musik: ON' : '🔇 Musik: OFF';
+      }
+    }
+
+    /* =========================================================================
+       3. SISTEM KONFETI PERAYAAN
+       ========================================================================= */
+    const Confetti = {
+      canvas: null,
+      ctx: null,
+      particles: [],
+      running: false,
+
+      init() {
+        this.canvas = document.getElementById('confetti-canvas');
+        this.ctx = this.canvas.getContext('2d');
+        this.resize();
+        window.addEventListener('resize', () => this.resize());
+      },
+
+      resize() {
+        if (!this.canvas) return;
+        this.canvas.width = window.innerWidth;
+        this.canvas.height = window.innerHeight;
+      },
+
+      burst(count = 75) {
+        if (!this.canvas) this.init();
+        const colors = ['#f43f5e', '#facc15', '#4ade80', '#38bdf8', '#a855f7', '#fb923c'];
+        for (let i = 0; i < count; i++) {
+          this.particles.push({
+            x: this.canvas.width * (0.2 + Math.random() * 0.6),
+            y: this.canvas.height * 0.25 + (Math.random() - 0.5) * 100,
+            vx: (Math.random() - 0.5) * 12,
+            vy: -4 - Math.random() * 9,
+            size: 7 + Math.random() * 8,
+            color: colors[Math.floor(Math.random() * colors.length)],
+            rot: Math.random() * 360,
+            vrot: (Math.random() - 0.5) * 14,
+            life: 100 + Math.random() * 60
+          });
+        }
+        if (!this.running) {
+          this.running = true;
+          this.loop();
+        }
+      },
+
+      loop() {
+        if (!this.running) return;
+        this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        for (let i = this.particles.length - 1; i >= 0; i--) {
+          const p = this.particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.28;
+          p.rot += p.vrot;
+          p.life--;
+          this.ctx.save();
+          this.ctx.translate(p.x, p.y);
+          this.ctx.rotate((p.rot * Math.PI) / 180);
+          this.ctx.fillStyle = p.color;
+          this.ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          this.ctx.restore();
+          if (p.life <= 0 || p.y > this.canvas.height + 30) {
+            this.particles.splice(i, 1);
+          }
+        }
+        if (this.particles.length > 0) {
+          requestAnimationFrame(() => this.loop());
+        } else {
+          this.running = false;
+          this.ctx.clearRect(0, 0, this.canvas.width, this.canvas.height);
+        }
+      }
+    };
+
+    /* =========================================================================
+       4. ASET ILUSTRASI KARTUN SVG (KARAKTER ANAK & 17 ANGGOTA TUBUH)
+       ========================================================================= */
+    const SVGAssets = {
+      // Karakter Kartun Anak Laki-laki (Budi)
+      boyFull(sizeClass = 'w-36 h-44') {
+        return `
+        <svg viewBox="0 0 180 220" class="${sizeClass} drop-shadow-md" aria-label="Karakter Anak Laki-laki">
+          <ellipse cx="90" cy="208" rx="44" ry="8" fill="#0284c7" opacity="0.18"/>
+          <rect x="66" y="156" width="18" height="36" rx="9" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <rect x="96" y="156" width="18" height="36" rx="9" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <ellipse cx="72" cy="196" rx="15" ry="9" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+          <ellipse cx="108" cy="196" rx="15" ry="9" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.5"/>
+          <path d="M58 142 H122 L126 168 H96 L90 156 L84 168 H54 Z" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M56 106 Q32 118 36 142" fill="none" stroke="#fed7aa" stroke-width="15" stroke-linecap="round"/>
+          <path d="M56 106 Q32 118 36 142" fill="none" stroke="#9a3412" stroke-width="2.5" stroke-linecap="round" opacity="0.4"/>
+          <path d="M124 106 Q150 92 152 72" fill="none" stroke="#fed7aa" stroke-width="15" stroke-linecap="round"/>
+          <circle cx="152" cy="68" r="9" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2"/>
+          <circle cx="36" cy="144" r="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2"/>
+          <path d="M56 98 Q90 92 124 98 L128 146 H52 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5" stroke-linejoin="round"/>
+          <circle cx="90" cy="122" r="11" fill="#fde047"/>
+          <text x="90" y="126" text-anchor="middle" font-size="12" font-weight="900" fill="#0369a1">★</text>
+          <rect x="81" y="84" width="18" height="16" rx="6" fill="#fed7aa"/>
+          <circle cx="48" cy="62" r="10" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <circle cx="132" cy="62" r="10" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <circle cx="90" cy="58" r="40" fill="#fed7aa" stroke="#9a3412" stroke-width="2.8"/>
+          <path d="M49 52 C48 20 75 12 95 14 C118 14 133 28 131 52 C122 36 108 32 90 34 C72 32 58 38 49 52 Z" fill="#451a03"/>
+          <path d="M84 15 Q92 4 102 15" fill="#451a03"/>
+          <circle cx="74" cy="58" r="6" fill="#1e293b"/>
+          <circle cx="106" cy="58" r="6" fill="#1e293b"/>
+          <circle cx="76" cy="56" r="2.2" fill="#ffffff"/>
+          <circle cx="108" cy="56" r="2.2" fill="#ffffff"/>
+          <ellipse cx="64" cy="69" rx="6" ry="3.5" fill="#fb7185" opacity="0.55"/>
+          <ellipse cx="116" cy="69" rx="6" ry="3.5" fill="#fb7185" opacity="0.55"/>
+          <path d="M88 64 Q90 69 93 65" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"/>
+          <path d="M77 74 Q90 88 103 74 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+          <path d="M80 75 H100" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+        </svg>`;
+      },
+
+      // Karakter Kartun Anak Perempuan (Siti)
+      girlFull(sizeClass = 'w-36 h-44') {
+        return `
+        <svg viewBox="0 0 180 220" class="${sizeClass} drop-shadow-md" aria-label="Karakter Anak Perempuan">
+          <ellipse cx="90" cy="208" rx="44" ry="8" fill="#be185d" opacity="0.16"/>
+          <circle cx="42" cy="54" r="18" fill="#451a03"/>
+          <circle cx="138" cy="54" r="18" fill="#451a03"/>
+          <circle cx="52" cy="46" r="5" fill="#f43f5e"/>
+          <circle cx="128" cy="46" r="5" fill="#f43f5e"/>
+          <rect x="68" y="160" width="16" height="32" rx="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <rect x="96" y="160" width="16" height="32" rx="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <ellipse cx="73" cy="196" rx="14" ry="8.5" fill="#ec4899" stroke="#831843" stroke-width="2.5"/>
+          <ellipse cx="107" cy="196" rx="14" ry="8.5" fill="#ec4899" stroke="#831843" stroke-width="2.5"/>
+          <path d="M58 106 Q32 90 30 70" fill="none" stroke="#fed7aa" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="30" cy="66" r="8.5" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2"/>
+          <path d="M122 106 Q146 122 142 144" fill="none" stroke="#fed7aa" stroke-width="14" stroke-linecap="round"/>
+          <circle cx="142" cy="145" r="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2"/>
+          <path d="M60 98 Q90 92 120 98 L134 164 H46 Z" fill="#f472b6" stroke="#be185d" stroke-width="2.5" stroke-linejoin="round"/>
+          <path d="M54 146 Q90 156 126 146" fill="none" stroke="#fde047" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="90" cy="124" r="9" fill="#ffffff" opacity="0.9"/>
+          <text x="90" y="128" text-anchor="middle" font-size="11" fill="#ec4899">❤</text>
+          <rect x="82" y="84" width="16" height="16" rx="6" fill="#fed7aa"/>
+          <circle cx="49" cy="62" r="9.5" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <circle cx="131" cy="62" r="9.5" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+          <circle cx="90" cy="58" r="39" fill="#fed7aa" stroke="#9a3412" stroke-width="2.8"/>
+          <path d="M50 54 C50 20 74 14 90 14 C108 14 130 22 130 54 C118 38 106 34 90 36 C74 34 62 38 50 54 Z" fill="#451a03"/>
+          <circle cx="74" cy="58" r="6" fill="#1e293b"/>
+          <circle cx="106" cy="58" r="6" fill="#1e293b"/>
+          <circle cx="76" cy="56" r="2.2" fill="#ffffff"/>
+          <circle cx="108" cy="56" r="2.2" fill="#ffffff"/>
+          <path d="M67 53 L64 50 M113 53 L116 50" stroke="#1e293b" stroke-width="2" stroke-linecap="round"/>
+          <ellipse cx="64" cy="69" rx="6" ry="3.5" fill="#fb7185" opacity="0.6"/>
+          <ellipse cx="116" cy="69" rx="6" ry="3.5" fill="#fb7185" opacity="0.6"/>
+          <path d="M88 64 Q90 68 92 64" fill="none" stroke="#c2410c" stroke-width="2" stroke-linecap="round"/>
+          <path d="M78 74 Q90 86 102 74 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2"/>
+          <path d="M81 75 H99" stroke="#ffffff" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>`;
+      },
+
+      avatarHead(type) {
+        if (type === 'girl') {
+          return `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#fce7f3"/><circle cx="20" cy="48" r="14" fill="#451a03"/><circle cx="80" cy="48" r="14" fill="#451a03"/><circle cx="50" cy="54" r="32" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/><path d="M18 48 C20 18 80 18 82 48 C70 36 30 36 18 48 Z" fill="#451a03"/><circle cx="38" cy="54" r="4.5" fill="#1e293b"/><circle cx="62" cy="54" r="4.5" fill="#1e293b"/><path d="M40 67 Q50 76 60 67" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+        }
+        return `<svg viewBox="0 0 100 100" class="w-full h-full"><rect width="100" height="100" fill="#e0f2fe"/><circle cx="50" cy="54" r="32" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/><path d="M18 46 C20 14 82 14 82 46 C68 34 32 34 18 46 Z" fill="#451a03"/><circle cx="38" cy="54" r="4.5" fill="#1e293b"/><circle cx="62" cy="54" r="4.5" fill="#1e293b"/><path d="M40 67 Q50 76 60 67" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/></svg>`;
+      },
+
+      // Ilustrasi berwarna dan jelas untuk ke-17 anggota tubuh
+      bodyPart(id, sizeClass = 'w-28 h-28') {
+        const parts = {
+          head: `
+            <circle cx="60" cy="60" r="54" fill="#e0f2fe"/>
+            <rect x="50" y="90" width="20" height="18" rx="6" fill="#fed7aa"/>
+            <circle cx="26" cy="62" r="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <circle cx="94" cy="62" r="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <circle cx="60" cy="58" r="33" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>
+            <path d="M27 52 C28 24 92 24 93 52 C80 38 40 38 27 52 Z" fill="#5c2d0c"/>
+            <circle cx="48" cy="58" r="4.5" fill="#1e293b"/>
+            <circle cx="72" cy="58" r="4.5" fill="#1e293b"/>
+            <circle cx="49.5" cy="56.5" r="1.5" fill="#fff"/>
+            <circle cx="73.5" cy="56.5" r="1.5" fill="#fff"/>
+            <ellipse cx="40" cy="67" rx="5" ry="3" fill="#fb7185" opacity="0.5"/>
+            <ellipse cx="80" cy="67" rx="5" ry="3" fill="#fb7185" opacity="0.5"/>
+            <path d="M50 72 Q60 82 70 72" fill="none" stroke="#dc2626" stroke-width="3" stroke-linecap="round"/>
+          `,
+          hair: `
+            <circle cx="60" cy="60" r="54" fill="#fef3c7"/>
+            <circle cx="60" cy="70" r="28" fill="#fed7aa" stroke="#d97706" stroke-width="2" opacity="0.7"/>
+            <path d="M22 68 C16 32 40 16 62 16 C86 16 106 34 98 68 C94 50 82 44 62 46 C42 44 28 50 22 68 Z" fill="#451a03" stroke="#290f02" stroke-width="2.5"/>
+            <path d="M44 24 Q60 18 76 26" fill="none" stroke="#92400e" stroke-width="4" stroke-linecap="round"/>
+            <path d="M56 16 Q64 4 74 16" fill="#451a03"/>
+            <path d="M96 24 L82 34" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="78,36 88,36 83,27" fill="#ef4444"/>
+          `,
+          eyes: `
+            <circle cx="60" cy="60" r="54" fill="#dbeafe"/>
+            <ellipse cx="38" cy="62" rx="18" ry="20" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="40" cy="63" r="10" fill="#2563eb"/>
+            <circle cx="40" cy="63" r="5.5" fill="#0f172a"/>
+            <circle cx="43" cy="58" r="3" fill="#ffffff"/>
+            <path d="M22 39 Q38 30 52 38" fill="none" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
+            <ellipse cx="82" cy="62" rx="18" ry="20" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+            <circle cx="80" cy="63" r="10" fill="#2563eb"/>
+            <circle cx="80" cy="63" r="5.5" fill="#0f172a"/>
+            <circle cx="83" cy="58" r="3" fill="#ffffff"/>
+            <path d="M68 38 Q82 30 98 39" fill="none" stroke="#451a03" stroke-width="4" stroke-linecap="round"/>
+          `,
+          ears: `
+            <circle cx="60" cy="60" r="54" fill="#fce7f3"/>
+            <path d="M46 34 C24 30 16 50 22 72 C26 86 38 92 48 84" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M42 46 C30 46 28 64 36 74" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M74 34 C96 30 104 50 98 72 C94 86 82 92 72 84" fill="#fed7aa" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round"/>
+            <path d="M78 46 C90 46 92 64 84 74" fill="none" stroke="#c2410c" stroke-width="3" stroke-linecap="round"/>
+            <path d="M12 50 Q8 60 12 70 M108 50 Q112 60 108 70" fill="none" stroke="#ec4899" stroke-width="3" stroke-linecap="round"/>
+          `,
+          nose: `
+            <circle cx="60" cy="60" r="54" fill="#ffedd5"/>
+            <circle cx="42" cy="40" r="4" fill="#94a3b8" opacity="0.5"/>
+            <circle cx="78" cy="40" r="4" fill="#94a3b8" opacity="0.5"/>
+            <path d="M58 28 C58 48 44 62 46 74 C48 84 74 84 76 74 C78 62 66 56 64 40" fill="#fdba74" stroke="#9a3412" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <ellipse cx="54" cy="75" rx="4" ry="2.5" fill="#9a3412"/>
+            <ellipse cx="67" cy="75" rx="4" ry="2.5" fill="#9a3412"/>
+            <circle cx="61" cy="66" r="24" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="6 4"/>
+          `,
+          mouth: `
+            <circle cx="60" cy="60" r="54" fill="#ffe4e6"/>
+            <path d="M22 54 Q60 40 98 54 Q94 92 60 94 Q26 92 22 54 Z" fill="#f43f5e" stroke="#881337" stroke-width="3.5" stroke-linejoin="round"/>
+            <path d="M30 58 Q60 50 90 58 Q86 84 60 85 Q34 84 30 58 Z" fill="#9f1239"/>
+            <path d="M42 78 Q60 66 78 78 Q60 88 42 78 Z" fill="#fb7185"/>
+            <path d="M36 58 H84" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/>
+          `,
+          teeth: `
+            <circle cx="60" cy="60" r="54" fill="#cffafe"/>
+            <rect x="20" y="38" width="80" height="44" rx="22" fill="#f43f5e" stroke="#9f1239" stroke-width="3"/>
+            <rect x="28" y="45" width="64" height="30" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+            <line x1="28" y1="60" x2="92" y2="60" stroke="#94a3b8" stroke-width="2.5"/>
+            <line x1="44" y1="45" x2="44" y2="75" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="60" y1="45" x2="60" y2="75" stroke="#94a3b8" stroke-width="2"/>
+            <line x1="76" y1="45" x2="76" y2="75" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M86 30 L89 22 L92 30 L100 33 L92 36 L89 44 L86 36 L78 33 Z" fill="#facc15"/>
+          `,
+          neck: `
+            <circle cx="60" cy="60" r="54" fill="#dcfce7"/>
+            <path d="M22 104 Q60 82 98 104 L102 112 H18 Z" fill="#38bdf8" stroke="#0369a1" stroke-width="2.5"/>
+            <rect x="46" y="62" width="28" height="32" rx="8" fill="#fdba74" stroke="#9a3412" stroke-width="3"/>
+            <circle cx="60" cy="40" r="26" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <path d="M50 48 Q60 55 70 48" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M18 78 L38 78" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+            <polygon points="44,78 34,71 34,85" fill="#ef4444"/>
+            <circle cx="60" cy="78" r="17" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="5 3"/>
+          `,
+          shoulder: `
+            <circle cx="60" cy="60" r="54" fill="#ede9fe"/>
+            <path d="M18 108 L22 72 Q60 62 98 72 L102 108 Z" fill="#a855f7" stroke="#6b21a8" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="50" y="50" width="20" height="22" rx="6" fill="#fed7aa"/>
+            <circle cx="60" cy="36" r="20" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <circle cx="28" cy="74" r="13" fill="#fde047" fill-opacity="0.45" stroke="#ef4444" stroke-width="3"/>
+            <circle cx="92" cy="74" r="13" fill="#fde047" fill-opacity="0.45" stroke="#ef4444" stroke-width="3"/>
+            <path d="M28 48 L28 58 M92 48 L92 58" stroke="#ef4444" stroke-width="3.5" stroke-linecap="round"/>
+          `,
+          hand: `
+            <circle cx="60" cy="60" r="54" fill="#fef9c3"/>
+            <g fill="#fed7aa" stroke="#9a3412" stroke-width="3" stroke-linejoin="round">
+              <rect x="36" y="54" width="44" height="40" rx="16"/>
+              <rect x="34" y="28" width="11" height="34" rx="5.5" transform="rotate(-12 39 54)"/>
+              <rect x="46" y="20" width="11" height="38" rx="5.5"/>
+              <rect x="59" y="22" width="11" height="36" rx="5.5"/>
+              <rect x="71" y="30" width="10" height="32" rx="5" transform="rotate(10 75 54)"/>
+              <rect x="21" y="54" width="22" height="12" rx="6" transform="rotate(-32 30 60)"/>
+            </g>
+            <path d="M46 76 Q58 84 70 76" fill="none" stroke="#c2410c" stroke-width="2.2" stroke-linecap="round"/>
+          `,
+          fingers: `
+            <circle cx="60" cy="60" r="54" fill="#e0e7ff"/>
+            <rect x="38" y="60" width="44" height="34" rx="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <rect x="36" y="30" width="11" height="36" rx="5.5" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/>
+            <rect x="48" y="22" width="11" height="42" rx="5.5" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/>
+            <rect x="60" y="24" width="11" height="40" rx="5.5" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/>
+            <rect x="72" y="34" width="10" height="34" rx="5" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/>
+            <rect x="22" y="58" width="20" height="11" rx="5.5" transform="rotate(-28 32 64)" fill="#fb923c" stroke="#9a3412" stroke-width="2.5"/>
+            <circle cx="41" cy="24" r="3.5" fill="#ef4444"/>
+            <circle cx="53" cy="16" r="3.5" fill="#ef4444"/>
+            <circle cx="65" cy="18" r="3.5" fill="#ef4444"/>
+            <circle cx="77" cy="28" r="3.5" fill="#ef4444"/>
+          `,
+          arm: `
+            <circle cx="60" cy="60" r="54" fill="#dcfce7"/>
+            <path d="M24 84 L58 84 Q78 84 82 64 L86 38" fill="none" stroke="#fed7aa" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M24 84 L58 84 Q78 84 82 64 L86 38" fill="none" stroke="#9a3412" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" opacity="0.22"/>
+            <rect x="14" y="69" width="22" height="30" rx="8" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.5"/>
+            <circle cx="86" cy="34" r="12" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>
+            <path d="M44 73 Q56 62 66 73" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <path d="M55 48 L55 62" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="55,66 49,57 61,57" fill="#ef4444"/>
+          `,
+          stomach: `
+            <circle cx="60" cy="60" r="54" fill="#fef3c7"/>
+            <rect x="34" y="24" width="52" height="72" rx="20" fill="#fed7aa" stroke="#9a3412" stroke-width="3"/>
+            <path d="M34 40 Q34 22 52 22 H68 Q86 22 86 40 V48 H34 Z" fill="#22c55e" stroke="#15803d" stroke-width="2.5"/>
+            <path d="M34 84 H86 V94 Q86 102 74 102 H46 Q34 102 34 94 Z" fill="#2563eb" stroke="#1d4ed8" stroke-width="2.5"/>
+            <circle cx="60" cy="68" r="3" fill="#9a3412"/>
+            <circle cx="60" cy="66" r="18" fill="none" stroke="#ef4444" stroke-width="3.5" stroke-dasharray="6 4"/>
+          `,
+          leg: `
+            <circle cx="60" cy="60" r="54" fill="#e0f2fe"/>
+            <rect x="40" y="18" width="38" height="24" rx="6" fill="#3b82f6" stroke="#1d4ed8" stroke-width="2.5"/>
+            <path d="M48 40 L48 88 L78 88" fill="none" stroke="#fed7aa" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M39 40 V94 Q39 100 48 100 H80 Q88 100 88 92 Q88 83 78 83 H60 V40" fill="#fed7aa" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M22 64 L34 64" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+            <polygon points="39,64 30,58 30,70" fill="#ef4444"/>
+          `,
+          knee: `
+            <circle cx="60" cy="60" r="54" fill="#fce7f3"/>
+            <path d="M30 28 L70 54 L46 96" fill="none" stroke="#9a3412" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M30 28 L70 54 L46 96" fill="none" stroke="#fed7aa" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="72" cy="54" r="17" fill="#fde047" fill-opacity="0.4" stroke="#ef4444" stroke-width="3.5"/>
+            <path d="M98 54 L88 54" stroke="#ef4444" stroke-width="4" stroke-linecap="round"/>
+          `,
+          foot: `
+            <circle cx="60" cy="60" r="54" fill="#ffedd5"/>
+            <path d="M40 28 V68 Q40 84 62 84 H86 Q96 84 96 74 Q96 64 82 64 H62 V28 Z" fill="#fed7aa" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/>
+            <circle cx="94" cy="74" r="5.5" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5"/>
+            <circle cx="88" cy="68" r="4.5" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="28" cy="30" r="12" fill="#3b82f6"/>
+            <text x="28" y="35" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">1</text>
+          `,
+          feet: `
+            <circle cx="60" cy="60" r="54" fill="#fef9c3"/>
+            <ellipse cx="40" cy="66" rx="14" ry="24" transform="rotate(-10 40 66)" fill="#fed7aa" stroke="#9a3412" stroke-width="2.8"/>
+            <circle cx="30" cy="38" r="4" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="37" cy="36" r="4.2" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="44" cy="38" r="4" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="49" cy="42" r="3.5" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <ellipse cx="80" cy="66" rx="14" ry="24" transform="rotate(10 80 66)" fill="#fed7aa" stroke="#9a3412" stroke-width="2.8"/>
+            <circle cx="90" cy="38" r="4" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="83" cy="36" r="4.2" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="76" cy="38" r="4" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="71" cy="42" r="3.5" fill="#fed7aa" stroke="#9a3412" stroke-width="2"/>
+            <circle cx="24" cy="28" r="12" fill="#22c55e"/>
+            <text x="24" y="33" text-anchor="middle" fill="#fff" font-size="14" font-weight="900">2</text>
+          `
+        };
+        return `<svg viewBox="0 0 120 120" class="${sizeClass} mx-auto drop-shadow-sm" aria-label="${id}">${parts[id] || parts.head}</svg>`;
+      },
+
+      // Karakter interaktif seluruh tubuh untuk Game 5: Simon Says!
+      interactiveCharacter(gender = 'boy', onPartClickFn = 'handleSimonPartClick') {
+        const isGirl = gender === 'girl';
+        const shirtColor = isGirl ? '#f472b6' : '#38bdf8';
+        const shirtStroke = isGirl ? '#be185d' : '#0369a1';
+        const bottomColor = isGirl ? '#ec4899' : '#1d4ed8';
+        const shoeColor = isGirl ? '#db2777' : '#ef4444';
+
+        return `
+        <svg id="simon-svg" viewBox="0 0 220 310" class="w-full max-w-[270px] sm:max-w-[300px] mx-auto drop-shadow-lg select-none">
+          <ellipse cx="110" cy="296" rx="64" ry="10" fill="#0369a1" opacity="0.18"/>
+
+          <!-- Kaki & Telapak Kaki -->
+          <g class="leg-left">
+            <rect x="82" y="206" width="22" height="66" rx="11" fill="#fed7aa" stroke="#9a3412" stroke-width="2.8"/>
+            <circle onclick="${onPartClickFn}('knee')" cx="93" cy="242" r="15" fill="rgba(250,204,21,0.01)" class="hotspot-zone"/>
+            <path d="M87 242 Q93 246 99 242" fill="none" stroke="#c2410c" stroke-width="2" opacity="0.5"/>
+            <ellipse onclick="${onPartClickFn}('feet')" cx="87" cy="282" rx="20" ry="11" fill="${shoeColor}" stroke="#7f1d1d" stroke-width="2.5" class="hotspot-zone"/>
+          </g>
+          <g class="leg-right">
+            <rect x="116" y="206" width="22" height="66" rx="11" fill="#fed7aa" stroke="#9a3412" stroke-width="2.8"/>
+            <circle onclick="${onPartClickFn}('knee')" cx="127" cy="242" r="15" fill="rgba(250,204,21,0.01)" class="hotspot-zone"/>
+            <path d="M121 242 Q127 246 133 242" fill="none" stroke="#c2410c" stroke-width="2" opacity="0.5"/>
+            <ellipse onclick="${onPartClickFn}('feet')" cx="133" cy="282" rx="20" ry="11" fill="${shoeColor}" stroke="#7f1d1d" stroke-width="2.5" class="hotspot-zone"/>
+          </g>
+
+          <!-- Lengan & Tangan Kiri -->
+          <g class="arm-left">
+            <path d="M74 142 Q44 166 44 198" fill="none" stroke="#9a3412" stroke-width="22" stroke-linecap="round"/>
+            <path d="M74 142 Q44 166 44 198" fill="none" stroke="#fed7aa" stroke-width="17" stroke-linecap="round"/>
+            <circle onclick="${onPartClickFn}('hand')" cx="44" cy="204" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5" class="hotspot-zone"/>
+          </g>
+
+          <!-- Lengan & Tangan Kanan -->
+          <g class="arm-right">
+            <path d="M146 142 Q176 166 176 198" fill="none" stroke="#9a3412" stroke-width="22" stroke-linecap="round"/>
+            <path d="M146 142 Q176 166 176 198" fill="none" stroke="#fed7aa" stroke-width="17" stroke-linecap="round"/>
+            <circle onclick="${onPartClickFn}('hand')" cx="176" cy="204" r="14" fill="#fed7aa" stroke="#9a3412" stroke-width="2.5" class="hotspot-zone"/>
+          </g>
+
+          <!-- Badan, Bahu & Perut -->
+          <g class="torso-group">
+            ${isGirl
+              ? `<path d="M74 134 Q110 124 146 134 L162 216 H58 Z" fill="${shirtColor}" stroke="${shirtStroke}" stroke-width="3" stroke-linejoin="round"/>`
+              : `<path d="M72 134 Q110 124 148 134 L150 192 H70 Z" fill="${shirtColor}" stroke="${shirtStroke}" stroke-width="3" stroke-linejoin="round"/>
+                 <path d="M70 188 H150 L154 222 H116 L110 206 L104 222 H66 Z" fill="${bottomColor}" stroke="#1e3a8a" stroke-width="2.8" stroke-linejoin="round"/>`
+            }
+            <circle onclick="${onPartClickFn}('shoulder')" cx="74" cy="140" r="16" fill="rgba(255,255,255,0.01)" class="hotspot-zone"/>
+            <circle onclick="${onPartClickFn}('shoulder')" cx="146" cy="140" r="16" fill="rgba(255,255,255,0.01)" class="hotspot-zone"/>
+            <circle onclick="${onPartClickFn}('stomach')" cx="110" cy="170" r="22" fill="rgba(255,255,255,0.22)" stroke="#ffffff" stroke-width="2" stroke-dasharray="4 3" class="hotspot-zone"/>
+            <text onclick="${onPartClickFn}('stomach')" x="110" y="176" text-anchor="middle" font-size="16" fill="#ffffff" class="cursor-pointer">★</text>
+          </g>
+
+          <!-- Leher -->
+          <rect x="98" y="110" width="24" height="24" rx="8" fill="#fed7aa" stroke="#9a3412" stroke-width="2.2"/>
+
+          <!-- Kepala, Rambut, Mata, Telinga, Hidung, Mulut -->
+          <g class="head-group">
+            ${isGirl ? `
+              <circle onclick="${onPartClickFn}('hair')" cx="54" cy="70" r="20" fill="#451a03" class="hotspot-zone"/>
+              <circle onclick="${onPartClickFn}('hair')" cx="166" cy="70" r="20" fill="#451a03" class="hotspot-zone"/>
+              <circle cx="65" cy="58" r="6" fill="#f43f5e"/>
+              <circle cx="155" cy="58" r="6" fill="#f43f5e"/>
+            ` : ''}
+
+            <circle onclick="${onPartClickFn}('ears')" cx="62" cy="74" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="2.8" class="hotspot-zone"/>
+            <circle onclick="${onPartClickFn}('ears')" cx="158" cy="74" r="13" fill="#fed7aa" stroke="#9a3412" stroke-width="2.8" class="hotspot-zone"/>
+            <circle onclick="${onPartClickFn}('head')" cx="110" cy="70" r="48" fill="#fed7aa" stroke="#9a3412" stroke-width="3" class="hotspot-zone"/>
+            <path onclick="${onPartClickFn}('hair')" d="M62 62 C62 20 88 14 110 14 C132 14 158 20 158 62 C144 44 128 38 110 42 C92 38 76 44 62 62 Z" fill="#451a03" class="hotspot-zone"/>
+
+            <g onclick="${onPartClickFn}('eyes')" class="hotspot-zone">
+              <circle cx="90" cy="70" r="11" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="130" cy="70" r="11" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+              <circle cx="91" cy="70" r="6" fill="#1e293b"/>
+              <circle cx="129" cy="70" r="6" fill="#1e293b"/>
+              <circle cx="93" cy="68" r="2.2" fill="#ffffff"/>
+              <circle cx="131" cy="68" r="2.2" fill="#ffffff"/>
+            </g>
+
+            <ellipse cx="78" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.5"/>
+            <ellipse cx="142" cy="84" rx="7" ry="4" fill="#fb7185" opacity="0.5"/>
+
+            <g onclick="${onPartClickFn}('nose')" class="hotspot-zone">
+              <circle cx="110" cy="82" r="11" fill="rgba(255,255,255,0.01)"/>
+              <path d="M107 78 Q110 87 114 80" fill="none" stroke="#9a3412" stroke-width="3" stroke-linecap="round"/>
+            </g>
+
+            <g onclick="${onPartClickFn}('mouth')" class="hotspot-zone">
+              <path d="M94 94 Q110 112 126 94 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="2.4"/>
+              <path d="M98 95 H122" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round"/>
+            </g>
+          </g>
+        </svg>`;
+      }
+    };
+
+    /* =========================================================================
+       5. STATE GLOBAL & PENYIMPANAN PROGRES OTOMATIS (LOCALSTORAGE)
+       ========================================================================= */
+    const State = {
+      screen: 'splash',
+      avatar: 'boy',
+      difficulty: 'easy',
+      totalScore: 0,
+      learnedIds: [],
+      starsByGame: {
+        learn: 0,
+        game1: 0,
+        game2: 0,
+        game3: 0,
+        game4: 0,
+        game5: 0,
+        quiz: 0
+      },
+      session: null
+    };
+
+    function loadProgress() {
+      try {
+        const saved = localStorage.getItem('my_body_adventure_v1');
+        if (saved) {
+          const data = JSON.parse(saved);
+          State.avatar = data.avatar || 'boy';
+          State.difficulty = data.difficulty || 'easy';
+          State.totalScore = data.totalScore || 0;
+          State.learnedIds = Array.isArray(data.learnedIds) ? data.learnedIds : [];
+          if (data.starsByGame) State.starsByGame = { ...State.starsByGame, ...data.starsByGame };
+        }
+      } catch (e) {}
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem('my_body_adventure_v1', JSON.stringify({
+          avatar: State.avatar,
+          difficulty: State.difficulty,
+          totalScore: State.totalScore,
+          learnedIds: State.learnedIds,
+          starsByGame: State.starsByGame
+        }));
+      } catch (e) {}
+    }
+
+    function getTotalStars() {
+      return Object.values(State.starsByGame).reduce((a, b) => a + b, 0);
+    }
+
+    function getOverallProgressPercent() {
+      const maxStars = 7 * 3;
+      return Math.min(100, Math.round((getTotalStars() / maxStars) * 100));
+    }
+
+    function addScore(points) {
+      State.totalScore += points;
+      saveProgress();
+      updateHUD();
+    }
+
+    function recordGameStars(gameKey, stars) {
+      if (stars > (State.starsByGame[gameKey] || 0)) {
+        State.starsByGame[gameKey] = stars;
+      }
+      saveProgress();
+      updateHUD();
+    }
+
+    function updateHUD() {
+      const hud = document.getElementById('top-hud');
+      if (State.screen === 'splash') {
+        hud.classList.add('hidden');
+      } else {
+        hud.classList.remove('hidden');
+      }
+      document.getElementById('hud-score').textContent = State.totalScore;
+      document.getElementById('hud-stars').textContent = getTotalStars();
+      document.getElementById('hud-avatar').innerHTML = SVGAssets.avatarHead(State.avatar);
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const badge = document.getElementById('hud-level-badge');
+      badge.textContent = `Level: ${cfg.label}`;
+      badge.className = `text-xs font-extrabold ${cfg.color}`;
+      updateAudioButtons();
+    }
+
+    /* =========================================================================
+       6. FUNGSI BANTU UI (TOAST, MODAL, SHUFFLE, PROGRESS BAR)
+       ========================================================================= */
+    let toastTimer = null;
+    function showFeedbackToast(text, type = 'success') {
+      const toast = document.getElementById('feedback-toast');
+      const inner = document.getElementById('feedback-toast-inner');
+      inner.textContent = text;
+      if (type === 'success') {
+        inner.className = 'px-6 py-3 rounded-full font-display font-bold text-lg sm:text-2xl shadow-2xl border-4 border-white flex items-center gap-2 whitespace-nowrap bg-emerald-500 text-white';
+      } else if (type === 'error') {
+        inner.className = 'px-6 py-3 rounded-full font-display font-bold text-lg sm:text-2xl shadow-2xl border-4 border-white flex items-center gap-2 whitespace-nowrap bg-rose-500 text-white';
+      } else {
+        inner.className = 'px-6 py-3 rounded-full font-display font-bold text-lg sm:text-2xl shadow-2xl border-4 border-white flex items-center gap-2 whitespace-nowrap bg-sky-500 text-white';
+      }
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 1600);
+    }
+
+    function openModal(id) {
+      AudioManager.playClick();
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      AudioManager.playClick();
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function shuffle(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function getVocabPool() {
+      if (State.difficulty === 'easy') {
+        const core = VOCABULARY.filter(v => v.tier === 1);
+        const others = shuffle(VOCABULARY.filter(v => v.tier === 2)).slice(0, 4);
+        return shuffle([...core, ...others]);
+      }
+      return shuffle(VOCABULARY);
+    }
+
+    function renderStarsRow(count, max = 3, size = 'text-xl') {
+      let html = '';
+      for (let i = 1; i <= max; i++) {
+        html += `<span class="${size} ${i <= count ? 'text-yellow-400 drop-shadow-sm' : 'text-slate-300'}">★</span>`;
+      }
+      return html;
+    }
+
+    function renderProgressBar(current, total, label = '') {
+      const pct = Math.min(100, Math.round((current / total) * 100));
+      return `
+        <div class="w-full mb-5">
+          <div class="flex justify-between items-center text-sm font-extrabold text-sky-900 mb-1.5">
+            <span>${label || `Soal ${Math.min(current + 1, total)} dari ${total}`}</span>
+            <span class="bg-white/80 px-2.5 py-0.5 rounded-full text-sky-700">${pct}%</span>
+          </div>
+          <div class="w-full h-5 bg-white/80 rounded-full p-1 border-2 border-white shadow-inner overflow-hidden">
+            <div class="h-full rounded-full bg-gradient-to-r from-emerald-400 via-sky-400 to-indigo-400 transition-all duration-500" style="width: ${pct}%"></div>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       7. ROUTER NAVIGASI HALAMAN
+       ========================================================================= */
+    function navigateTo(screen, options = {}) {
+      AudioManager.playClick();
+      State.screen = screen;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      updateHUD();
+
+      const routes = {
+        splash: renderSplashScreen,
+        menu:   renderMainMenu,
+        learn:  renderLearnScreen,
+        game1:  initGame1,
+        game2:  initGame2,
+        game3:  initGame3,
+        game4:  initGame4,
+        game5:  initGame5,
+        quiz:   initQuiz,
+        result: () => renderResultScreen(options)
+      };
+
+      if (routes[screen]) routes[screen]();
+    }
+
+    /* =========================================================================
+       8. HALAMAN PEMBUKA (SPLASH SCREEN)
+       ========================================================================= */
+    function renderSplashScreen() {
+      const app = document.getElementById('app-container');
+      app.innerHTML = `
+        <section class="min-h-[88vh] flex flex-col items-center justify-center text-center animate-bounce-in py-4">
+          <div class="w-full flex justify-end mb-2">
+            <button onclick="AudioManager.toggleMusic()" class="btn-3d btn-white px-4 py-2 rounded-full font-display font-bold text-sky-700 flex items-center gap-2 text-sm sm:text-base">
+              <span id="splash-music-btn">${AudioManager.musicOn ? '🎵 Musik: ON' : '🔇 Musik: OFF'}</span>
+            </button>
+          </div>
+
+          <div class="cartoon-card w-full max-w-3xl p-6 sm:p-10 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-rose-400 via-yellow-400 via-emerald-400 to-sky-400"></div>
+
+            <div class="inline-block bg-yellow-200 text-amber-800 font-display font-bold px-4 py-1.5 rounded-full text-sm sm:text-base border-2 border-yellow-400 mb-3">
+              ✨ Game Belajar Bahasa Inggris SD Kelas 1–3 ✨
+            </div>
+
+            <h1 class="font-display text-4xl sm:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-b from-sky-500 to-blue-700 drop-shadow-sm leading-tight">
+              MY BODY ADVENTURE
+            </h1>
+            <p class="font-display text-xl sm:text-3xl font-bold text-orange-500 mt-1 mb-5">
+              Let's Learn English! 🌟
+            </p>
+
+            <p class="text-sm sm:text-base font-extrabold text-slate-600 mb-3">
+              Pilih teman petualanganmu! 👇
+            </p>
+            <div class="flex items-end justify-center gap-4 sm:gap-10 mb-7">
+              <button onclick="selectAvatar('boy')" class="group flex flex-col items-center p-3 rounded-3xl border-4 transition-all ${State.avatar === 'boy' ? 'border-sky-500 bg-sky-50 scale-105 shadow-lg' : 'border-transparent hover:bg-slate-50'}">
+                <div class="animate-float">${SVGAssets.boyFull('w-28 h-36 sm:w-36 sm:h-44')}</div>
+                <span class="mt-2 font-display font-bold px-4 py-1 rounded-full text-sm sm:text-base ${State.avatar === 'boy' ? 'bg-sky-500 text-white' : 'bg-slate-200 text-slate-700'}">
+                  👦 Budi ${State.avatar === 'boy' ? '✓' : ''}
+                </span>
+              </button>
+
+              <button onclick="selectAvatar('girl')" class="group flex flex-col items-center p-3 rounded-3xl border-4 transition-all ${State.avatar === 'girl' ? 'border-pink-500 bg-pink-50 scale-105 shadow-lg' : 'border-transparent hover:bg-slate-50'}">
+                <div class="animate-float-delay">${SVGAssets.girlFull('w-28 h-36 sm:w-36 sm:h-44')}</div>
+                <span class="mt-2 font-display font-bold px-4 py-1 rounded-full text-sm sm:text-base ${State.avatar === 'girl' ? 'bg-pink-500 text-white' : 'bg-slate-200 text-slate-700'}">
+                  👧 Siti ${State.avatar === 'girl' ? '✓' : ''}
+                </span>
+              </button>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button onclick="startAdventure()" class="btn-3d btn-green text-white font-display font-bold text-2xl sm:text-3xl px-10 py-4 rounded-3xl w-full sm:w-auto flex items-center justify-center gap-3">
+                <span>▶</span> START GAME
+              </button>
+              <button onclick="openModal('modal-howto')" class="btn-3d btn-orange text-white font-display font-bold text-xl sm:text-2xl px-8 py-4 rounded-3xl w-full sm:w-auto flex items-center justify-center gap-2">
+                <span>❓</span> HOW TO PLAY
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function selectAvatar(type) {
+      AudioManager.init();
+      AudioManager.playPop();
+      State.avatar = type;
+      saveProgress();
+      renderSplashScreen();
+    }
+
+    function startAdventure() {
+      AudioManager.init();
+      AudioManager.playFanfare();
+      AudioManager.speak("Welcome to My Body Adventure! Let's learn English!");
+      navigateTo('menu');
+    }
+
+    /* =========================================================================
+       9. MENU UTAMA (ADVENTURE HUB)
+       ========================================================================= */
+    function renderMainMenu() {
+      const app = document.getElementById('app-container');
+      const progressPct = getOverallProgressPercent();
+
+      const modules = [
+        { id: 'learn', icon: '📚', title: "LET'S LEARN!", sub: 'Materi 17 Anggota Tubuh + Suara', btnClass: 'btn-green', bg: 'from-emerald-50 to-green-100 border-emerald-300', badge: `${State.learnedIds.length}/17 Dipelajari` },
+        { id: 'game1', icon: '🤔', title: 'GAME 1: GUESS!', sub: 'Tebak Gambar Anggota Tubuh', btnClass: 'btn-blue', bg: 'from-sky-50 to-blue-100 border-sky-300', badge: 'Pilihan Ganda' },
+        { id: 'game2', icon: '🧩', title: 'GAME 2: MATCH!', sub: 'Cocokkan Gambar & Kata Inggris', btnClass: 'btn-purple', bg: 'from-purple-50 to-violet-100 border-purple-300', badge: 'Tarik / Pilih' },
+        { id: 'game3', icon: '🎧', title: 'GAME 3: LISTEN!', sub: 'Dengarkan Suara & Klik Gambar', btnClass: 'btn-orange', bg: 'from-orange-50 to-amber-100 border-orange-300', badge: 'Latihan Mendengar' },
+        { id: 'game4', icon: '✏️', title: 'GAME 4: SPELL!', sub: 'Lengkapi Huruf yang Hilang', btnClass: 'btn-pink', bg: 'from-pink-50 to-rose-100 border-pink-300', badge: 'Susun Kata' },
+        { id: 'game5', icon: '🕺', title: 'GAME 5: SIMON SAYS!', sub: 'Ikuti Instruksi & Gerakan Kartun', btnClass: 'btn-yellow', bg: 'from-yellow-50 to-amber-100 border-yellow-400', badge: 'Aksi Interaktif' }
+      ];
+
+      app.innerHTML = `
+        <section class="animate-bounce-in space-y-6">
+          <div class="cartoon-card p-5 sm:p-6">
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+              <div class="flex items-center gap-4">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-3xl bg-sky-100 border-4 border-sky-300 overflow-hidden shrink-0">
+                  ${SVGAssets.avatarHead(State.avatar)}
+                </div>
+                <div>
+                  <h2 class="font-display text-2xl sm:text-3xl font-bold text-sky-700">
+                    Halo, Petualang Cilik! 👋
+                  </h2>
+                  <p class="text-slate-600 font-bold text-sm sm:text-base">
+                    Ayo belajar kosakata <span class="text-orange-500 font-extrabold">MY BODY</span> sambil bermain!
+                  </p>
+                </div>
+              </div>
+
+              <!-- Pilihan Level Kesulitan -->
+              <div class="bg-slate-50 border-2 border-slate-200 rounded-2xl p-2.5">
+                <div class="text-xs font-extrabold text-slate-500 uppercase tracking-wide mb-1.5 text-center">Pilih Level Kesulitan</div>
+                <div class="flex gap-1.5">
+                  ${['easy', 'medium', 'hard'].map(lvl => {
+                    const active = State.difficulty === lvl;
+                    const colors = {
+                      easy: active ? 'bg-emerald-500 text-white shadow' : 'bg-white text-emerald-700 hover:bg-emerald-50',
+                      medium: active ? 'bg-amber-500 text-white shadow' : 'bg-white text-amber-700 hover:bg-amber-50',
+                      hard: active ? 'bg-rose-500 text-white shadow' : 'bg-white text-rose-700 hover:bg-rose-50'
+                    };
+                    return `<button onclick="setDifficulty('${lvl}')" class="px-3.5 py-1.5 rounded-xl font-display font-bold text-sm transition-all ${colors[lvl]}">${DIFFICULTY_CONFIG[lvl].label}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            </div>
+
+            <!-- Progress Bar Keseluruhan -->
+            <div class="mt-5">
+              <div class="flex justify-between items-center text-sm font-extrabold text-slate-700 mb-1.5">
+                <span>🌟 Kemajuan Petualanganmu</span>
+                <span class="text-sky-700">${getTotalStars()} / 21 Bintang (${progressPct}%)</span>
+              </div>
+              <div class="w-full h-5 bg-slate-100 rounded-full p-1 border-2 border-slate-200 overflow-hidden">
+                <div class="h-full rounded-full bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-500 transition-all duration-500" style="width: ${Math.max(4, progressPct)}%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 6 Modul Belajar & Bermain -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+            ${modules.map(m => `
+              <div onclick="navigateTo('${m.id}')" class="cursor-pointer group bg-gradient-to-br ${m.bg} border-4 rounded-3xl p-5 shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col justify-between">
+                <div>
+                  <div class="flex items-center justify-between mb-3">
+                    <span class="text-4xl sm:text-5xl group-hover:scale-110 transition-transform">${m.icon}</span>
+                    <div class="bg-white/90 px-2.5 py-1 rounded-full shadow-sm">
+                      ${renderStarsRow(State.starsByGame[m.id] || 0, 3, 'text-lg')}
+                    </div>
+                  </div>
+                  <h3 class="font-display text-xl sm:text-2xl font-bold text-slate-800">${m.title}</h3>
+                  <p class="text-slate-600 font-bold text-sm mt-1">${m.sub}</p>
+                </div>
+                <div class="mt-4 flex items-center justify-between">
+                  <span class="text-xs font-extrabold bg-white/80 text-slate-600 px-3 py-1 rounded-full">${m.badge}</span>
+                  <span class="btn-3d ${m.btnClass} ${m.id === 'game5' ? 'text-amber-950' : 'text-white'} font-display font-bold px-4 py-1.5 rounded-2xl text-sm">
+                    Main ▶
+                  </span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Kartu Kuis Akhir -->
+          <div onclick="navigateTo('quiz')" class="cursor-pointer group bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 border-4 border-white rounded-3xl p-6 shadow-xl hover:scale-[1.01] transition-all text-white flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-4 text-center sm:text-left flex-col sm:flex-row">
+              <div class="text-5xl sm:text-6xl group-hover:animate-bounce">🏆</div>
+              <div>
+                <div class="inline-block bg-yellow-300 text-amber-950 font-display font-bold text-xs px-3 py-0.5 rounded-full mb-1">10 PERTANYAAN SERU</div>
+                <h3 class="font-display text-2xl sm:text-3xl font-bold">LET'S TAKE A QUIZ!</h3>
+                <p class="text-white/90 font-bold text-sm sm:text-base">Uji kemampuan Bahasa Inggrismu dan raih piala & bintang penghargaan!</p>
+              </div>
+            </div>
+            <div class="flex flex-col items-center gap-2 shrink-0">
+              <div class="bg-white/20 backdrop-blur px-4 py-1 rounded-full">
+                ${renderStarsRow(State.starsByGame.quiz || 0, 3, 'text-2xl')}
+              </div>
+              <span class="btn-3d btn-yellow text-amber-950 font-display font-bold text-xl px-7 py-3 rounded-2xl">
+                MULAI KUIS 🚀
+              </span>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap justify-center gap-3 pt-2">
+            <button onclick="openModal('modal-howto')" class="btn-3d btn-white text-sky-700 font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base">
+              ❓ Cara Bermain
+            </button>
+            <button onclick="navigateTo('splash')" class="btn-3d btn-white text-slate-600 font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base">
+              👦👧 Ganti Karakter
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function setDifficulty(lvl) {
+      AudioManager.playPop();
+      State.difficulty = lvl;
+      saveProgress();
+      updateHUD();
+      renderMainMenu();
+      showFeedbackToast(`Level diubah ke: ${DIFFICULTY_CONFIG[lvl].label}!`, 'info');
+    }
+
+    /* =========================================================================
+       10. HALAMAN MATERI (LET'S LEARN! - 17 ANGGOTA TUBUH + SUARA)
+       ========================================================================= */
+    function renderLearnScreen() {
+      const app = document.getElementById('app-container');
+      const learnedCount = State.learnedIds.length;
+
+      app.innerHTML = `
+        <section class="animate-bounce-in space-y-5">
+          <div class="cartoon-card p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h2 class="font-display text-3xl sm:text-4xl font-bold text-emerald-600">📚 LET'S LEARN!</h2>
+              <p class="text-slate-600 font-bold text-sm sm:text-base mt-1">
+                Klik tombol <strong class="text-sky-600">🔊 Dengarkan</strong> pada setiap gambar untuk belajar membaca Bahasa Inggrisnya!
+              </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+              <button onclick="speakAllSample()" class="btn-3d btn-orange text-white font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base">
+                🎧 Cek Suara
+              </button>
+              <button onclick="navigateTo('game1')" class="btn-3d btn-green text-white font-display font-bold px-5 py-2.5 rounded-2xl text-sm sm:text-base">
+                Lanjut Main ▶
+              </button>
+            </div>
+          </div>
+
+          ${renderProgressBar(learnedCount, VOCABULARY.length, `Kosakata Dipelajari: ${learnedCount} dari ${VOCABULARY.length}`)}
+
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-5">
+            ${VOCABULARY.map((item, idx) => {
+              const isLearned = State.learnedIds.includes(item.id);
+              return `
+              <div id="learn-card-${item.id}" onclick="learnItem('${item.id}')" class="cursor-pointer cartoon-card p-4 text-center hover:-translate-y-1 transition-all flex flex-col justify-between relative ${isLearned ? 'ring-4 ring-emerald-400 bg-emerald-50/70' : ''}">
+                ${isLearned ? '<span class="absolute top-2.5 right-2.5 bg-emerald-500 text-white text-xs font-extrabold w-6 h-6 rounded-full flex items-center justify-center shadow">✓</span>' : `<span class="absolute top-2.5 left-2.5 bg-sky-100 text-sky-700 text-xs font-extrabold px-2 py-0.5 rounded-full">#${idx + 1}</span>`}
+
+                <div class="my-1 transition-transform hover:scale-105">
+                  ${SVGAssets.bodyPart(item.id, 'w-24 h-24 sm:w-28 sm:h-28')}
+                </div>
+
+                <div class="mt-2">
+                  <div class="font-display text-2xl sm:text-3xl font-bold text-blue-700 leading-tight">${item.en}</div>
+                  <div class="text-xs font-bold text-slate-400 mb-1">/${item.phonetic}/</div>
+                  <div class="inline-block bg-amber-100 text-amber-900 font-extrabold text-sm sm:text-base px-3 py-0.5 rounded-full border border-amber-300">
+                    ${item.idn}
+                  </div>
+                </div>
+
+                <button type="button" onclick="event.stopPropagation(); learnItem('${item.id}')" class="mt-3 btn-3d btn-blue text-white font-display font-bold py-2 px-3 rounded-2xl text-sm flex items-center justify-center gap-1.5 w-full">
+                  <span>🔊</span> Dengarkan
+                </button>
+              </div>
+              `;
+            }).join('')}
+          </div>
+        </section>
+      `;
+    }
+
+    function learnItem(id) {
+      const item = VOCABULARY.find(v => v.id === id);
+      if (!item) return;
+      AudioManager.playPop();
+      AudioManager.speak(item.en, 0.82);
+
+      if (!State.learnedIds.includes(id)) {
+        State.learnedIds.push(id);
+        addScore(5);
+        const total = State.learnedIds.length;
+        const stars = total >= 17 ? 3 : total >= 10 ? 2 : total >= 4 ? 1 : 0;
+        recordGameStars('learn', stars);
+        if (total === 17) {
+          AudioManager.playFanfare();
+          Confetti.burst(80);
+          showFeedbackToast('Hebat! Kamu sudah mempelajari semua 17 kosakata! 🌟', 'success');
+        }
+        renderLearnScreen();
+      }
+
+      const card = document.getElementById(`learn-card-${id}`);
+      if (card) {
+        card.classList.remove('animate-pop');
+        void card.offsetWidth;
+        card.classList.add('animate-pop');
+      }
+    }
+
+    function speakAllSample() {
+      AudioManager.speak("Head, Eyes, Nose, Mouth, Ears, Hands, and Feet! Let's learn together!");
+      showFeedbackToast('🔊 Dengarkan pelafalan Bahasa Inggrisnya!', 'info');
+    }
+
+    /* =========================================================================
+       11. GAME 1: GUESS THE BODY PART!
+       ========================================================================= */
+    function initGame1() {
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const questions = getVocabPool().slice(0, cfg.rounds);
+      State.session = {
+        gameKey: 'game1',
+        title: 'GAME 1: GUESS THE BODY PART!',
+        questions,
+        index: 0,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        firstTry: true,
+        locked: false
+      };
+      renderGame1();
+    }
+
+    function renderGame1() {
+      const s = State.session;
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const current = s.questions[s.index];
+
+      const distractors = shuffle(VOCABULARY.filter(v => v.id !== current.id)).slice(0, 3);
+      const options = shuffle([current, ...distractors]);
+      s.currentOptions = options;
+      s.firstTry = true;
+      s.locked = false;
+
+      const app = document.getElementById('app-container');
+      app.innerHTML = `
+        <section class="animate-bounce-in max-w-3xl mx-auto">
+          <div class="cartoon-card p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-blue-600">🤔 GUESS THE BODY PART!</h2>
+              <span class="bg-blue-100 text-blue-800 font-display font-bold px-4 py-1 rounded-full">Skor: ${s.score}</span>
+            </div>
+
+            ${renderProgressBar(s.index, s.questions.length, `Pertanyaan ${s.index + 1} dari ${s.questions.length}`)}
+
+            <div class="bg-gradient-to-b from-sky-50 to-blue-50 border-4 border-sky-200 rounded-3xl p-5 sm:p-6 text-center mb-6">
+              <div class="font-display text-2xl sm:text-4xl font-bold text-slate-800 mb-1">
+                "What is this?"
+              </div>
+              <p class="text-slate-500 font-bold text-sm sm:text-base mb-4">
+                Pilih nama Bahasa Inggris yang tepat untuk gambar di bawah ini!
+                ${cfg.hintIdn ? `<br><span class="text-amber-600">(Petunjuk: ${current.idn})</span>` : ''}
+              </p>
+              <div class="inline-block bg-white p-4 rounded-3xl shadow-md border-4 border-white animate-bounce-in">
+                ${SVGAssets.bodyPart(current.id, 'w-36 h-36 sm:w-44 sm:h-44')}
+              </div>
+            </div>
+
+            <div id="g1-feedback" class="min-h-[44px] flex items-center justify-center mb-4 font-display text-xl sm:text-2xl font-bold text-center"></div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4">
+              ${options.map((opt, idx) => {
+                const btnStyles = ['btn-blue', 'btn-purple', 'btn-orange', 'btn-pink'];
+                return `
+                  <button id="g1-opt-${opt.id}" onclick="checkGame1('${opt.id}')" class="btn-3d ${btnStyles[idx % 4]} text-white font-display font-bold text-2xl py-4 px-6 rounded-2xl flex items-center justify-center gap-2">
+                    <span>${opt.en}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function checkGame1(chosenId) {
+      const s = State.session;
+      if (s.locked) return;
+      const current = s.questions[s.index];
+      const fb = document.getElementById('g1-feedback');
+      const btn = document.getElementById(`g1-opt-${chosenId}`);
+
+      if (chosenId === current.id) {
+        s.locked = true;
+        AudioManager.playCorrect();
+        AudioManager.speak(current.en);
+        const pts = s.firstTry ? 20 : 10;
+        s.score += pts;
+        if (s.firstTry) s.correct++;
+        addScore(pts);
+
+        fb.innerHTML = `<span class="text-emerald-600 animate-bounce-in">🎉 Amazing! You're Correct! (+${pts} Poin)</span>`;
+        showFeedbackToast("Amazing! You're Correct! 🌟", 'success');
+        if (btn) {
+          btn.className = 'btn-3d btn-green text-white font-display font-bold text-2xl py-4 px-6 rounded-2xl flex items-center justify-center gap-2 animate-pop';
+        }
+
+        setTimeout(() => {
+          s.index++;
+          if (s.index < s.questions.length) {
+            renderGame1();
+          } else {
+            finishMiniGame('game1', s.questions.length);
+          }
+        }, 1250);
+      } else {
+        AudioManager.playWrong();
+        if (s.firstTry) {
+          s.wrong++;
+          s.firstTry = false;
+        }
+        fb.innerHTML = `<span class="text-rose-600 animate-wiggle">😅 Oops! Try Again!</span>`;
+        showFeedbackToast('Oops! Try Again! 💪', 'error');
+        if (btn) {
+          btn.classList.add('animate-wiggle', 'opacity-60');
+          setTimeout(() => btn.classList.remove('animate-wiggle'), 500);
+        }
+      }
+    }
+
+    /* =========================================================================
+       12. GAME 2: MATCH THE BODY PART! (DRAG-AND-DROP + KLIK PASANGKAN)
+       ========================================================================= */
+    function initGame2() {
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const totalRounds = State.difficulty === 'hard' ? 3 : 2;
+      State.session = {
+        gameKey: 'game2',
+        title: 'GAME 2: MATCH THE BODY PART!',
+        totalRounds,
+        round: 0,
+        pairsPerRound: cfg.matchPairs,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        matchedIds: [],
+        selectedPic: null,
+        selectedWord: null,
+        currentItems: []
+      };
+      setupGame2Round();
+    }
+
+    function setupGame2Round() {
+      const s = State.session;
+      const items = getVocabPool().slice(0, s.pairsPerRound);
+      s.currentItems = items;
+      s.leftList = shuffle(items);
+      s.rightList = shuffle(items);
+      s.matchedIds = [];
+      s.selectedPic = null;
+      s.selectedWord = null;
+      renderGame2();
+    }
+
+    function renderGame2() {
+      const s = State.session;
+      const app = document.getElementById('app-container');
+      const totalSteps = s.totalRounds * s.pairsPerRound;
+      const doneSteps = s.round * s.pairsPerRound + s.matchedIds.length;
+
+      app.innerHTML = `
+        <section class="animate-bounce-in max-w-4xl mx-auto">
+          <div class="cartoon-card p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-purple-600">🧩 MATCH THE BODY PART!</h2>
+              <span class="bg-purple-100 text-purple-800 font-display font-bold px-4 py-1 rounded-full">Ronde ${s.round + 1}/${s.totalRounds} • Skor: ${s.score}</span>
+            </div>
+            <p class="text-slate-600 font-bold text-sm sm:text-base mb-4">
+              Tarik gambar ke kata Bahasa Inggrisnya, atau <strong>klik gambar lalu klik katanya</strong> untuk mencocokkan!
+            </p>
+
+            ${renderProgressBar(doneSteps, totalSteps, `Pasangan Cocok: ${s.matchedIds.length} dari ${s.pairsPerRound}`)}
+
+            <div class="grid grid-cols-2 gap-4 sm:gap-8 items-stretch">
+              <div class="space-y-3">
+                <div class="text-center font-display font-bold text-sky-700 bg-sky-100 py-1.5 rounded-2xl text-sm sm:text-base">🖼️ Gambar Anggota Tubuh</div>
+                ${s.leftList.map(item => {
+                  const matched = s.matchedIds.includes(item.id);
+                  const selected = s.selectedPic === item.id;
+                  return `
+                    <div
+                      id="m-pic-${item.id}"
+                      draggable="${!matched}"
+                      ondragstart="onMatchDragStart(event, '${item.id}')"
+                      onclick="selectMatchPic('${item.id}')"
+                      class="cursor-pointer bg-white border-4 rounded-3xl p-2.5 sm:p-3 flex items-center justify-center gap-2 transition-all shadow-sm hover:shadow-md ${matched ? 'match-done' : selected ? 'match-selected' : 'border-sky-200 hover:border-sky-400'}">
+                      ${SVGAssets.bodyPart(item.id, 'w-16 h-16 sm:w-20 sm:h-20')}
+                      ${matched ? '<span class="text-2xl text-emerald-600 font-bold">✅</span>' : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <div class="space-y-3">
+                <div class="text-center font-display font-bold text-purple-700 bg-purple-100 py-1.5 rounded-2xl text-sm sm:text-base">🔤 Kosakata Inggris</div>
+                ${s.rightList.map(item => {
+                  const matched = s.matchedIds.includes(item.id);
+                  const selected = s.selectedWord === item.id;
+                  return `
+                    <div
+                      id="m-word-${item.id}"
+                      ondragover="onMatchDragOver(event)"
+                      ondragleave="onMatchDragLeave(event)"
+                      ondrop="onMatchDrop(event, '${item.id}')"
+                      onclick="selectMatchWord('${item.id}')"
+                      class="cursor-pointer bg-white border-4 rounded-3xl p-4 sm:p-5 h-[92px] sm:h-[108px] flex flex-col items-center justify-center transition-all shadow-sm hover:shadow-md ${matched ? 'match-done' : selected ? 'match-selected' : 'border-purple-200 hover:border-purple-400'}">
+                      <span class="font-display text-xl sm:text-3xl font-bold text-slate-800">${item.en}</span>
+                      ${matched ? `<span class="text-xs sm:text-sm font-extrabold text-emerald-700">✓ ${item.idn}</span>` : ''}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function onMatchDragStart(e, picId) {
+      e.dataTransfer.setData('text/plain', picId);
+      State.session.selectedPic = picId;
+    }
+
+    function onMatchDragOver(e) {
+      e.preventDefault();
+      e.currentTarget.classList.add('drop-active');
+    }
+
+    function onMatchDragLeave(e) {
+      e.currentTarget.classList.remove('drop-active');
+    }
+
+    function onMatchDrop(e, wordId) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drop-active');
+      const picId = e.dataTransfer.getData('text/plain') || State.session.selectedPic;
+      if (picId) attemptMatchPair(picId, wordId);
+    }
+
+    function selectMatchPic(picId) {
+      const s = State.session;
+      if (s.matchedIds.includes(picId)) return;
+      AudioManager.playClick();
+      s.selectedPic = picId;
+      if (s.selectedWord) {
+        attemptMatchPair(s.selectedPic, s.selectedWord);
+      } else {
+        renderGame2();
+      }
+    }
+
+    function selectMatchWord(wordId) {
+      const s = State.session;
+      if (s.matchedIds.includes(wordId)) return;
+      AudioManager.playClick();
+      s.selectedWord = wordId;
+      if (s.selectedPic) {
+        attemptMatchPair(s.selectedPic, s.selectedWord);
+      } else {
+        renderGame2();
+      }
+    }
+
+    function attemptMatchPair(picId, wordId) {
+      const s = State.session;
+      if (s.matchedIds.includes(picId) || s.matchedIds.includes(wordId)) return;
+
+      if (picId === wordId) {
+        const item = VOCABULARY.find(v => v.id === picId);
+        s.matchedIds.push(picId);
+        s.correct++;
+        s.score += 15;
+        addScore(15);
+        s.selectedPic = null;
+        s.selectedWord = null;
+
+        AudioManager.playCorrect();
+        AudioManager.speak(item.en);
+        showFeedbackToast(`Cocok! ${item.en} = ${item.idn} 🎉`, 'success');
+        renderGame2();
+
+        const wordEl = document.getElementById(`m-word-${wordId}`);
+        if (wordEl) wordEl.classList.add('animate-pop');
+
+        if (s.matchedIds.length === s.pairsPerRound) {
+          Confetti.burst(40);
+          setTimeout(() => {
+            s.round++;
+            if (s.round < s.totalRounds) {
+              setupGame2Round();
+            } else {
+              finishMiniGame('game2', s.totalRounds * s.pairsPerRound);
+            }
+          }, 1100);
+        }
+      } else {
+        AudioManager.playWrong();
+        s.wrong++;
+        showFeedbackToast('Belum cocok! Coba lagi ya! 😅', 'error');
+        const picEl = document.getElementById(`m-pic-${picId}`);
+        const wordEl = document.getElementById(`m-word-${wordId}`);
+        if (picEl) picEl.classList.add('animate-wiggle', 'border-rose-400');
+        if (wordEl) wordEl.classList.add('animate-wiggle', 'border-rose-400');
+        s.selectedPic = null;
+        s.selectedWord = null;
+        setTimeout(() => renderGame2(), 550);
+      }
+    }
+
+    /* =========================================================================
+       13. GAME 3: LISTEN AND CLICK!
+       ========================================================================= */
+    function initGame3() {
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const questions = getVocabPool().slice(0, cfg.rounds);
+      State.session = {
+        gameKey: 'game3',
+        title: 'GAME 3: LISTEN AND CLICK!',
+        questions,
+        index: 0,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        firstTry: true,
+        locked: false
+      };
+      renderGame3();
+    }
+
+    function renderGame3() {
+      const s = State.session;
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const current = s.questions[s.index];
+      const distractors = shuffle(VOCABULARY.filter(v => v.id !== current.id)).slice(0, cfg.listenChoices - 1);
+      const choices = shuffle([current, ...distractors]);
+      s.firstTry = true;
+      s.locked = false;
+
+      const app = document.getElementById('app-container');
+      app.innerHTML = `
+        <section class="animate-bounce-in max-w-3xl mx-auto">
+          <div class="cartoon-card p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-orange-500">🎧 LISTEN AND CLICK!</h2>
+              <span class="bg-orange-100 text-orange-800 font-display font-bold px-4 py-1 rounded-full">Skor: ${s.score}</span>
+            </div>
+
+            ${renderProgressBar(s.index, s.questions.length, `Suara ${s.index + 1} dari ${s.questions.length}`)}
+
+            <div class="bg-gradient-to-br from-orange-50 to-amber-100 border-4 border-orange-200 rounded-3xl p-6 text-center mb-6">
+              <p class="text-slate-700 font-extrabold text-base sm:text-lg mb-4">
+                Dengarkan kata Bahasa Inggrisnya, lalu klik gambar yang benar! 👇
+              </p>
+              <div class="flex items-center justify-center gap-3 flex-wrap">
+                <button onclick="playGame3Audio(0.85)" class="btn-3d btn-blue text-white font-display font-bold text-xl sm:text-2xl px-8 py-4 rounded-3xl flex items-center gap-3 animate-pulse-ring">
+                  <span class="text-3xl">🔊</span> Putar Suara
+                </button>
+                <button onclick="playGame3Audio(0.58)" class="btn-3d btn-white text-sky-700 font-display font-bold text-base px-4 py-3.5 rounded-2xl flex items-center gap-1.5" title="Putar lebih pelan">
+                  <span>🐢</span> Pelan
+                </button>
+              </div>
+              <div id="g3-word-reveal" class="mt-3 min-h-[32px] font-display text-2xl font-bold text-emerald-600"></div>
+            </div>
+
+            <div class="grid grid-cols-2 ${cfg.listenChoices > 4 ? 'sm:grid-cols-3' : 'sm:grid-cols-2'} gap-4">
+              ${choices.map(item => `
+                <button id="g3-choice-${item.id}" onclick="checkGame3('${item.id}')" class="btn-3d btn-white p-4 rounded-3xl flex flex-col items-center justify-center hover:border-orange-400">
+                  ${SVGAssets.bodyPart(item.id, 'w-28 h-28 sm:w-32 sm:h-32')}
+                  ${cfg.hintIdn ? `<span class="mt-2 text-xs font-extrabold text-slate-500">${item.idn}</span>` : ''}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+
+      setTimeout(() => playGame3Audio(0.85), 350);
+    }
+
+    function playGame3Audio(rate = 0.85) {
+      const current = State.session.questions[State.session.index];
+      if (current) AudioManager.speak(current.en, rate);
+    }
+
+    function checkGame3(chosenId) {
+      const s = State.session;
+      if (s.locked) return;
+      const current = s.questions[s.index];
+      const btn = document.getElementById(`g3-choice-${chosenId}`);
+
+      if (chosenId === current.id) {
+        s.locked = true;
+        AudioManager.playCorrect();
+        const pts = s.firstTry ? 20 : 10;
+        s.score += pts;
+        if (s.firstTry) s.correct++;
+        addScore(pts);
+
+        document.getElementById('g3-word-reveal').textContent = `✨ "${current.en.toUpperCase()}" (${current.idn}) ✨`;
+        if (btn) {
+          btn.classList.add('!border-emerald-500', '!bg-emerald-50', 'animate-pop');
+        }
+        showFeedbackToast(`Hebat! Itu ${current.en}! (+${pts} Poin) 🎉`, 'success');
+
+        setTimeout(() => {
+          s.index++;
+          if (s.index < s.questions.length) {
+            renderGame3();
+          } else {
+            finishMiniGame('game3', s.questions.length);
+          }
+        }, 1250);
+      } else {
+        AudioManager.playWrong();
+        if (s.firstTry) {
+          s.wrong++;
+          s.firstTry = false;
+        }
+        showFeedbackToast('Ups! Dengarkan lagi ya! 🎧', 'error');
+        if (btn) {
+          btn.classList.add('animate-wiggle', '!border-rose-400', 'opacity-65');
+          setTimeout(() => btn.classList.remove('animate-wiggle'), 500);
+        }
+      }
+    }
+
+    /* =========================================================================
+       14. GAME 4: COMPLETE THE WORD!
+       ========================================================================= */
+    function initGame4() {
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const priorityIds = ['eyes', 'nose', 'hand', 'head'];
+      const priorityItems = priorityIds.map(id => VOCABULARY.find(v => v.id === id));
+      const rest = shuffle(VOCABULARY.filter(v => !priorityIds.includes(v.id)));
+      const questions = shuffle([...priorityItems, ...rest.slice(0, Math.max(0, cfg.rounds - priorityItems.length))]).slice(0, cfg.rounds);
+
+      State.session = {
+        gameKey: 'game4',
+        title: 'GAME 4: COMPLETE THE WORD!',
+        questions,
+        index: 0,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        firstTry: true,
+        locked: false
+      };
+      setupGame4Word();
+    }
+
+    function setupGame4Word() {
+      const s = State.session;
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const item = s.questions[s.index];
+      const word = item.spell;
+
+      const numMissing = Math.min(cfg.missingLetters, Math.max(1, word.length - 2));
+      const allIndices = Array.from({ length: word.length }, (_, i) => i);
+      const candidateIndices = word.length > 3 && numMissing === 1 ? allIndices.slice(1) : allIndices;
+      const missingIndices = shuffle(candidateIndices).slice(0, numMissing).sort((a, b) => a - b);
+
+      const neededLetters = missingIndices.map(i => word[i]);
+      const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+      const distractors = shuffle(alphabet.filter(ch => !neededLetters.includes(ch))).slice(0, 6 - neededLetters.length);
+      const letterChoices = shuffle([...neededLetters, ...distractors]);
+
+      s.word = word;
+      s.missingIndices = missingIndices;
+      s.filled = {};
+      s.letterChoices = letterChoices;
+      s.firstTry = true;
+      s.locked = false;
+
+      renderGame4();
+    }
+
+    function renderGame4() {
+      const s = State.session;
+      const item = s.questions[s.index];
+      const activeBlank = s.missingIndices.find(idx => !s.filled[idx]);
+
+      const app = document.getElementById('app-container');
+      app.innerHTML = `
+        <section class="animate-bounce-in max-w-3xl mx-auto">
+          <div class="cartoon-card p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-pink-600">✏️ COMPLETE THE WORD!</h2>
+              <span class="bg-pink-100 text-pink-800 font-display font-bold px-4 py-1 rounded-full">Skor: ${s.score}</span>
+            </div>
+
+            ${renderProgressBar(s.index, s.questions.length, `Kata ${s.index + 1} dari ${s.questions.length}`)}
+
+            <div class="bg-gradient-to-b from-pink-50 to-rose-50 border-4 border-pink-200 rounded-3xl p-5 text-center mb-6">
+              <p class="text-slate-600 font-bold text-sm sm:text-base mb-3">
+                Pilih huruf yang tepat untuk melengkapi kata Bahasa Inggris ini!
+              </p>
+              <div class="flex flex-col items-center">
+                <div class="bg-white p-3 rounded-3xl shadow-sm border-4 border-white mb-2">
+                  ${SVGAssets.bodyPart(item.id, 'w-32 h-32 sm:w-36 sm:h-36')}
+                </div>
+                <div class="flex items-center gap-2 mt-1">
+                  <span class="bg-amber-100 text-amber-900 font-extrabold px-3.5 py-1 rounded-full text-sm border border-amber-300">Arti: ${item.idn}</span>
+                  <button onclick="AudioManager.speak('${s.word}')" class="btn-3d btn-blue text-white font-display font-bold px-3.5 py-1 rounded-full text-sm">
+                    🔊 Dengar
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-5">
+                ${s.word.split('').map((ch, idx) => {
+                  const isMissing = s.missingIndices.includes(idx);
+                  const val = isMissing ? (s.filled[idx] || '_') : ch;
+                  const isActive = idx === activeBlank;
+                  return `
+                    <div class="w-12 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center font-display text-3xl sm:text-4xl font-bold border-4 transition-all ${
+                      !isMissing
+                        ? 'bg-white border-sky-300 text-sky-800 shadow-sm'
+                        : s.filled[idx]
+                          ? 'bg-emerald-100 border-emerald-500 text-emerald-700 animate-pop'
+                          : isActive
+                            ? 'bg-yellow-100 border-orange-500 text-orange-500 scale-110 shadow-md'
+                            : 'bg-slate-100 border-slate-300 text-slate-400'
+                    }">
+                      ${val}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <div class="text-center text-sm font-extrabold text-slate-500 mb-3">Klik huruf di bawah ini 👇</div>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              ${s.letterChoices.map((letter, idx) => `
+                <button id="g4-letter-${idx}" onclick="pickGame4Letter('${letter}', ${idx})" class="btn-3d btn-purple text-white font-display font-bold text-2xl sm:text-3xl w-14 h-14 sm:w-16 sm:h-16 rounded-2xl flex items-center justify-center">
+                  ${letter}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function pickGame4Letter(letter, btnIdx) {
+      const s = State.session;
+      if (s.locked) return;
+      const activeBlank = s.missingIndices.find(idx => !s.filled[idx]);
+      if (activeBlank === undefined) return;
+
+      const expected = s.word[activeBlank];
+      const btn = document.getElementById(`g4-letter-${btnIdx}`);
+
+      if (letter === expected) {
+        s.filled[activeBlank] = letter;
+        AudioManager.playPop();
+
+        const nextBlank = s.missingIndices.find(idx => !s.filled[idx]);
+        if (nextBlank === undefined) {
+          s.locked = true;
+          AudioManager.playCorrect();
+          AudioManager.speak(s.word);
+          const pts = s.firstTry ? 20 : 10;
+          s.score += pts;
+          if (s.firstTry) s.correct++;
+          addScore(pts);
+          showFeedbackToast(`Pintar! Kata lengkapnya: ${s.word}! (+${pts} Poin) 🌟`, 'success');
+          renderGame4();
+
+          setTimeout(() => {
+            s.index++;
+            if (s.index < s.questions.length) {
+              setupGame4Word();
+            } else {
+              finishMiniGame('game4', s.questions.length);
+            }
+          }, 1300);
+        } else {
+          renderGame4();
+        }
+      } else {
+        AudioManager.playWrong();
+        if (s.firstTry) {
+          s.wrong++;
+          s.firstTry = false;
+        }
+        showFeedbackToast('Ups! Hurufnya belum tepat, coba lagi! 💪', 'error');
+        if (btn) {
+          btn.classList.add('animate-wiggle', 'opacity-50');
+          setTimeout(() => btn.classList.remove('animate-wiggle'), 500);
+        }
+      }
+    }
+
+    /* =========================================================================
+       15. GAME 5: SIMON SAYS! (KARAKTER KARTUN BERGERAK INTERAKTIF)
+       ========================================================================= */
+    function initGame5() {
+      const cfg = DIFFICULTY_CONFIG[State.difficulty];
+      const simonPool = VOCABULARY.filter(v => v.simon !== null);
+      const count = Math.min(cfg.rounds, simonPool.length);
+      const questions = shuffle(simonPool).slice(0, count);
+
+      State.session = {
+        gameKey: 'game5',
+        title: 'GAME 5: SIMON SAYS!',
+        questions,
+        index: 0,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        firstTry: true,
+        locked: false,
+        currentPose: ''
+      };
+      renderGame5();
+    }
+
+    function renderGame5() {
+      const s = State.session;
+      const current = s.questions[s.index];
+      const simonParts = VOCABULARY.filter(v => v.simon !== null);
+      s.firstTry = true;
+      s.locked = false;
+      s.currentPose = '';
+
+      const app = document.getElementById('app-container');
+      app.innerHTML = `
+        <section class="animate-bounce-in max-w-4xl mx-auto">
+          <div class="cartoon-card p-5 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-amber-600">🕺 SIMON SAYS!</h2>
+              <span class="bg-amber-100 text-amber-900 font-display font-bold px-4 py-1 rounded-full">Skor: ${s.score}</span>
+            </div>
+
+            ${renderProgressBar(s.index, s.questions.length, `Perintah ${s.index + 1} dari ${s.questions.length}`)}
+
+            <div class="bg-gradient-to-r from-yellow-100 to-amber-100 border-4 border-amber-300 rounded-3xl p-4 sm:p-5 text-center mb-5 relative">
+              <div class="text-xs sm:text-sm font-extrabold text-amber-700 uppercase tracking-wide mb-1">
+                Simon berkata (Klik bagian tubuh pada karakter atau pilih tombolnya!):
+              </div>
+              <div class="flex items-center justify-center gap-3 flex-wrap">
+                <span class="font-display text-2xl sm:text-4xl font-bold text-slate-800">
+                  "Simon says: <span class="text-rose-600">${current.simon}</span>"
+                </span>
+                <button onclick="speakSimonCommand()" class="btn-3d btn-blue text-white font-display font-bold px-4 py-2 rounded-2xl text-base">
+                  🔊 Ulangi
+                </button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 items-center">
+              <div class="bg-gradient-to-b from-sky-100 via-sky-50 to-emerald-100 border-4 border-white rounded-3xl p-4 text-center relative shadow-inner">
+                <div id="simon-action-badge" class="min-h-[30px] font-display font-bold text-lg text-emerald-700 mb-1">
+                  👆 Sentuh bagian tubuh ${State.avatar === 'boy' ? 'Budi' : 'Siti'}!
+                </div>
+                <div id="simon-stage" class="transition-all">
+                  ${SVGAssets.interactiveCharacter(State.avatar, 'handleSimonPartClick')}
+                </div>
+              </div>
+
+              <div>
+                <p class="text-sm font-extrabold text-slate-600 mb-2.5 text-center md:text-left">
+                  Atau klik tombol aksi di sini:
+                </p>
+                <div class="grid grid-cols-2 gap-2.5">
+                  ${simonParts.map(p => `
+                    <button id="simon-btn-${p.id}" onclick="handleSimonPartClick('${p.id}')" class="btn-3d btn-white p-2.5 rounded-2xl flex items-center gap-2 text-left hover:border-amber-400">
+                      ${SVGAssets.bodyPart(p.id, 'w-11 h-11 shrink-0')}
+                      <div class="leading-tight">
+                        <div class="font-display font-bold text-slate-800 text-base">${p.en}</div>
+                        <div class="text-xs font-bold text-slate-500">${p.idn}</div>
+                      </div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+
+      setTimeout(() => speakSimonCommand(), 350);
+    }
+
+    function speakSimonCommand() {
+      const current = State.session.questions[State.session.index];
+      if (current) AudioManager.speak(`Simon says, ${current.simon}`, 0.85);
+    }
+
+    function handleSimonPartClick(partId) {
+      const s = State.session;
+      if (s.locked) return;
+      const current = s.questions[s.index];
+      const svg = document.getElementById('simon-svg');
+      const badge = document.getElementById('simon-action-badge');
+
+      if (partId === current.id) {
+        s.locked = true;
+        AudioManager.playCorrect();
+        const pts = s.firstTry ? 20 : 10;
+        s.score += pts;
+        if (s.firstTry) s.correct++;
+        addScore(pts);
+
+        if (svg && current.pose) {
+          svg.classList.add(current.pose);
+        }
+        if (badge) {
+          badge.innerHTML = `🎉 Yay! ${current.simon} (+${pts} Poin)`;
+        }
+        const btn = document.getElementById(`simon-btn-${partId}`);
+        if (btn) btn.classList.add('!bg-emerald-100', '!border-emerald-500', 'animate-pop');
+
+        showFeedbackToast(`Hebat! ${current.simon} 🕺`, 'success');
+        Confetti.burst(28);
+
+        setTimeout(() => {
+          s.index++;
+          if (s.index < s.questions.length) {
+            renderGame5();
+          } else {
+            finishMiniGame('game5', s.questions.length);
+          }
+        }, 1600);
+      } else {
+        AudioManager.playWrong();
+        if (s.firstTry) {
+          s.wrong++;
+          s.firstTry = false;
+        }
+        const clickedItem = VOCABULARY.find(v => v.id === partId);
+        if (badge) {
+          badge.innerHTML = `<span class="text-rose-600">😅 Itu ${clickedItem ? clickedItem.en : partId}! Coba lagi ya!</span>`;
+        }
+        showFeedbackToast(`Ups! Itu ${clickedItem ? clickedItem.en : ''}, coba lagi! 💪`, 'error');
+        const btn = document.getElementById(`simon-btn-${partId}`);
+        if (btn) {
+          btn.classList.add('animate-wiggle', '!border-rose-400');
+          setTimeout(() => btn.classList.remove('animate-wiggle'), 500);
+        }
+      }
+    }
+
+    /* =========================================================================
+       16. HALAMAN KUIS (LET'S TAKE A QUIZ! - 10 SOAL PILIHAN GANDA)
+       ========================================================================= */
+    function initQuiz() {
+      const selected = shuffle(VOCABULARY).slice(0, 10);
+      const types = ['img-to-en', 'idn-to-en', 'audio-to-en', 'en-to-img'];
+
+      const questions = selected.map((item, idx) => {
+        const type = types[idx % types.length];
+        const distractors = shuffle(VOCABULARY.filter(v => v.id !== item.id)).slice(0, 3);
+        const options = shuffle([item, ...distractors]);
+        return { item, type, options };
+      });
+
+      State.session = {
+        gameKey: 'quiz',
+        title: "LET'S TAKE A QUIZ!",
+        questions,
+        index: 0,
+        score: 0,
+        correct: 0,
+        wrong: 0,
+        locked: false
+      };
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      const s = State.session;
+      const q = s.questions[s.index];
+      s.locked = false;
+
+      let promptHTML = '';
+      if (q.type === 'img-to-en') {
+        promptHTML = `
+          <div class="font-display text-2xl sm:text-3xl font-bold text-slate-800 mb-3">What body part is this?</div>
+          <div class="inline-block bg-white p-4 rounded-3xl shadow border-4 border-white">
+            ${SVGAssets.bodyPart(q.item.id, 'w-32 h-32 sm:w-40 sm:h-40')}
+          </div>
+        `;
+      } else if (q.type === 'idn-to-en') {
+        promptHTML = `
+          <div class="text-slate-600 font-bold text-base mb-2">Apa Bahasa Inggris dari:</div>
+          <div class="inline-block bg-yellow-100 border-4 border-yellow-400 px-8 py-4 rounded-3xl font-display text-3xl sm:text-4xl font-bold text-amber-900">
+            "${q.item.idn}"
+          </div>
+        `;
+      } else if (q.type === 'audio-to-en') {
+        promptHTML = `
+          <div class="text-slate-600 font-bold text-base mb-3">Dengarkan suaranya! Kata apa yang diucapkan?</div>
+          <button onclick="AudioManager.speak('${q.item.en}')" class="btn-3d btn-blue text-white font-display font-bold text-2xl px-8 py-4 rounded-3xl animate-pulse-ring">
+            🔊 Putar Suara
+          </button>
+        `;
+        setTimeout(() => AudioManager.speak(q.item.en), 350);
+      } else {
+        promptHTML = `
+          <div class="text-slate-600 font-bold text-base mb-2">Pilih gambar yang sesuai dengan kata:</div>
+          <div class="flex items-center justify-center gap-3 flex-wrap">
+            <span class="bg-purple-100 border-4 border-purple-400 px-8 py-3 rounded-3xl font-display text-3xl sm:text-4xl font-bold text-purple-900">
+              ${q.item.en}
+            </span>
+            <button onclick="AudioManager.speak('${q.item.en}')" class="btn-3d btn-blue text-white w-12 h-12 rounded-2xl text-xl flex items-center justify-center">🔊</button>
+          </div>
+        `;
+      }
+
+      const app = document.getElementById('app-container');
+      app.innerHTML = `
+        <section class="animate-bounce-in max-w-3xl mx-auto">
+          <div class="cartoon-card p-5 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-indigo-600">🏆 LET'S TAKE A QUIZ!</h2>
+              <div class="flex gap-2 text-sm font-display font-bold">
+                <span class="bg-emerald-100 text-emerald-700 px-3 py-1 rounded-full">✓ ${s.correct}</span>
+                <span class="bg-rose-100 text-rose-700 px-3 py-1 rounded-full">✕ ${s.wrong}</span>
+              </div>
+            </div>
+
+            ${renderProgressBar(s.index, s.questions.length, `Soal Kuis ${s.index + 1} dari ${s.questions.length}`)}
+
+            <div class="bg-gradient-to-b from-indigo-50 to-purple-50 border-4 border-indigo-200 rounded-3xl p-6 text-center mb-6">
+              ${promptHTML}
+            </div>
+
+            <div class="grid grid-cols-2 gap-3.5 sm:gap-4">
+              ${q.options.map((opt, idx) => {
+                const labels = ['A', 'B', 'C', 'D'];
+                if (q.type === 'en-to-img') {
+                  return `
+                    <button id="quiz-opt-${opt.id}" onclick="answerQuiz('${opt.id}')" class="btn-3d btn-white p-3.5 rounded-3xl flex flex-col items-center justify-center relative hover:border-indigo-400">
+                      <span class="absolute top-2.5 left-3 font-display font-bold text-indigo-600 bg-indigo-100 w-8 h-8 rounded-full flex items-center justify-center">${labels[idx]}</span>
+                      ${SVGAssets.bodyPart(opt.id, 'w-24 h-24 sm:w-28 sm:h-28')}
+                    </button>
+                  `;
+                }
+                return `
+                  <button id="quiz-opt-${opt.id}" onclick="answerQuiz('${opt.id}')" class="btn-3d btn-white p-4 sm:p-5 rounded-2xl flex items-center gap-3 hover:border-indigo-400 text-left">
+                    <span class="font-display font-bold text-white bg-indigo-500 w-9 h-9 rounded-xl flex items-center justify-center shrink-0 text-lg">${labels[idx]}</span>
+                    <span class="font-display font-bold text-xl sm:text-2xl text-slate-800">${opt.en}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function answerQuiz(chosenId) {
+      const s = State.session;
+      if (s.locked) return;
+      s.locked = true;
+
+      const q = s.questions[s.index];
+      const chosenBtn = document.getElementById(`quiz-opt-${chosenId}`);
+      const correctBtn = document.getElementById(`quiz-opt-${q.item.id}`);
+
+      if (chosenId === q.item.id) {
+        s.correct++;
+        s.score += 10;
+        addScore(10);
+        AudioManager.playCorrect();
+        if (chosenBtn) chosenBtn.classList.add('!bg-emerald-100', '!border-emerald-500', 'animate-pop');
+        showFeedbackToast('Benar! Amazing! 🌟', 'success');
+      } else {
+        s.wrong++;
+        AudioManager.playWrong();
+        if (chosenBtn) chosenBtn.classList.add('!bg-rose-100', '!border-rose-500', 'animate-wiggle');
+        if (correctBtn) correctBtn.classList.add('!bg-emerald-100', '!border-emerald-500');
+        showFeedbackToast(`Jawaban yang benar: ${q.item.en} (${q.item.idn})`, 'error');
+      }
+
+      setTimeout(() => {
+        s.index++;
+        if (s.index < s.questions.length) {
+          renderQuizQuestion();
+        } else {
+          const pct = Math.round((s.correct / s.questions.length) * 100);
+          const stars = pct >= 85 ? 3 : pct >= 60 ? 2 : pct >= 30 ? 1 : 0;
+          recordGameStars('quiz', stars);
+          navigateTo('result', {
+            sourceGame: 'quiz',
+            title: "LET'S TAKE A QUIZ!",
+            score: s.score,
+            correct: s.correct,
+            wrong: s.wrong,
+            total: s.questions.length,
+            pct,
+            stars
+          });
+        }
+      }, 1150);
+    }
+
+    /* =========================================================================
+       17. HALAMAN HASIL (CONGRATULATIONS!)
+       ========================================================================= */
+    function finishMiniGame(gameKey, totalItems) {
+      const s = State.session;
+      const accuracyBase = Math.max(1, s.correct + s.wrong);
+      const pct = Math.min(100, Math.round((s.correct / Math.max(totalItems, accuracyBase)) * 100));
+      const stars = pct >= 85 ? 3 : pct >= 55 ? 2 : 1;
+      recordGameStars(gameKey, stars);
+
+      navigateTo('result', {
+        sourceGame: gameKey,
+        title: s.title,
+        score: s.score,
+        correct: s.correct,
+        wrong: s.wrong,
+        total: totalItems,
+        pct,
+        stars
+      });
+    }
+
+    function renderResultScreen(data) {
+      AudioManager.playFanfare();
+      Confetti.burst(95);
+
+      const { sourceGame = 'quiz', title = 'MY BODY ADVENTURE', score = 0, correct = 0, wrong = 0, pct = 0, stars = 3 } = data;
+
+      let motivation = '';
+      let englishCheer = '';
+      if (pct >= 90) {
+        englishCheer = 'SUPERSTAR! AMAZING JOB! 🌟';
+        motivation = 'Luar biasa! Kamu sudah sangat pintar mengenal anggota tubuh dalam Bahasa Inggris. Pertahankan semangat belajarmu ya!';
+      } else if (pct >= 70) {
+        englishCheer = 'GREAT JOB! YOU DID AWESOME! 👏';
+        motivation = 'Hebat sekali! Sedikit lagi kamu bisa mendapatkan nilai sempurna. Ayo terus berlatih!';
+      } else if (pct >= 50) {
+        englishCheer = 'GOOD TRY! KEEP LEARNING! 💪';
+        motivation = 'Bagus! Kamu sudah berani mencoba. Yuk ulangi lagi atau baca materi di Let\'s Learn supaya makin hafal!';
+      } else {
+        englishCheer = 'NICE EFFORT! DON\'T GIVE UP! 🌈';
+        motivation = 'Jangan menyerah ya! Ayo belajar dulu di halaman Let\'s Learn lalu coba main lagi, kamu pasti bisa!';
+      }
+
+      AudioManager.speak('Congratulations! Great job!');
+
+      const app = document.getElementById('app-container');
+      app.innerHTML = `
+        <section class="animate-bounce-in max-w-2xl mx-auto text-center">
+          <div class="cartoon-card p-6 sm:p-10 relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-3 bg-gradient-to-r from-yellow-400 via-orange-400 to-pink-500"></div>
+
+            <div class="text-5xl sm:text-6xl mb-2 animate-bounce">🎉🏆🎉</div>
+            <h2 class="font-display text-3xl sm:text-5xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-500 via-orange-500 to-pink-600">
+              CONGRATULATIONS!
+            </h2>
+            <p class="font-display text-lg sm:text-xl font-bold text-sky-600 mt-1">${title}</p>
+
+            <!-- Bintang Penghargaan -->
+            <div class="flex items-center justify-center gap-3 my-5">
+              ${[1, 2, 3].map(n => `
+                <span class="text-5xl sm:text-6xl ${n <= stars ? 'text-yellow-400 drop-shadow-md animate-star-pop' : 'text-slate-200'}" style="animation-delay: ${n * 0.15}s">★</span>
+              `).join('')}
+            </div>
+
+            <!-- Kartu Statistik Nilai -->
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 my-6">
+              <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-3">
+                <div class="text-xs font-extrabold text-amber-700 uppercase">Total Skor</div>
+                <div class="font-display text-3xl font-bold text-amber-600">${score}</div>
+              </div>
+              <div class="bg-emerald-50 border-2 border-emerald-300 rounded-2xl p-3">
+                <div class="text-xs font-extrabold text-emerald-700 uppercase">Benar</div>
+                <div class="font-display text-3xl font-bold text-emerald-600">${correct} ✓</div>
+              </div>
+              <div class="bg-rose-50 border-2 border-rose-300 rounded-2xl p-3">
+                <div class="text-xs font-extrabold text-rose-700 uppercase">Salah</div>
+                <div class="font-display text-3xl font-bold text-rose-600">${wrong} ✕</div>
+              </div>
+              <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-3">
+                <div class="text-xs font-extrabold text-sky-700 uppercase">Nilai</div>
+                <div class="font-display text-3xl font-bold text-sky-600">${pct}%</div>
+              </div>
+            </div>
+
+            <!-- Pesan Motivasi -->
+            <div class="bg-gradient-to-r from-sky-50 to-indigo-50 border-4 border-sky-200 rounded-3xl p-4 sm:p-5 flex flex-col sm:flex-row items-center gap-4 text-center sm:text-left mb-7">
+              <div class="w-20 h-20 rounded-full bg-white border-4 border-sky-300 overflow-hidden shrink-0">
+                ${SVGAssets.avatarHead(State.avatar)}
+              </div>
+              <div>
+                <div class="font-display font-bold text-lg sm:text-xl text-indigo-700">${englishCheer}</div>
+                <p class="text-slate-700 font-bold text-sm sm:text-base mt-1">${motivation}</p>
+              </div>
+            </div>
+
+            <!-- Tombol Ulangi / Menu Utama -->
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+              <button onclick="navigateTo('${sourceGame}')" class="btn-3d btn-green text-white font-display font-bold text-xl sm:text-2xl px-8 py-3.5 rounded-3xl w-full sm:w-auto">
+                🔄 PLAY AGAIN
+              </button>
+              <button onclick="navigateTo('menu')" class="btn-3d btn-blue text-white font-display font-bold text-xl sm:text-2xl px-8 py-3.5 rounded-3xl w-full sm:w-auto">
+                🏠 MENU UTAMA
+              </button>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+       18. INISIALISASI SAAT HALAMAN SELESAI DIMUAT
+       ========================================================================= */
+    window.onload = function () {
+      loadProgress();
+      Confetti.init();
+      renderSplashScreen();
+      updateHUD();
+    };
+  </script>
+</body>
+</html>
